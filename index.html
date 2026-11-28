@@ -29,7 +29,7 @@
   --focus:#2A62D8;
   --map-bg:#F4F6F9; --map-road:#D3D9E2; --map-ctx:#E3E7ED; --map-cur:#F2C3BD; --map-done:#AEB6C3;
   --map-bldg:#E9E7E3; --map-bldg-l:#DCD9D3; --map-q:#1C3C8E;
-  --map-todo:#1446C8; --map-num:#14327F; --map-halo:#FFFFFF; --g-road:#D71E14; --g-ctx:rgba(80,80,80,.6); --g-path:#008C3C; --g-q:#C80078; --g-bg:#F7F6F6;
+  --map-todo:#1446C8; --map-num:#14327F; --pill-todo-t:#FFFFFF; --pill-absent-t:#FFFFFF; --pill-done-t:#28303D; --map-halo:#FFFFFF; --g-road:#D71E14; --g-ctx:rgba(80,80,80,.6); --g-path:#008C3C; --g-q:#C80078; --g-bg:#F7F6F6;
   --f-display:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --f-body:"Barlow","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -41,7 +41,7 @@
     --plate:#2A50B0; --plate-rim:#DCE3F2; --on-plate:#FFFFFF;
     --band:#C5DB2C; --band-2:#5F687B;
     --ok:#46BF7C; --on-ok:#06130B; --ok-bg:#132C1E; --warn:#E8A23C; --warn-bg:#33250E; --no:#A3AAB9; --no-bg:#222A3A; --skip:#7B8394;
-    --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
+    --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
@@ -51,7 +51,7 @@
   --plate:#2A50B0; --plate-rim:#DCE3F2; --on-plate:#FFFFFF;
   --band:#C5DB2C; --band-2:#5F687B;
   --ok:#46BF7C; --on-ok:#06130B; --ok-bg:#132C1E; --warn:#E8A23C; --warn-bg:#33250E; --no:#A3AAB9; --no-bg:#222A3A; --skip:#7B8394;
-  --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
+  --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -85,6 +85,21 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margi
 .bar i{display:block;height:100%;background:var(--band);border-radius:4px;transition:width .3s}
 .prog-txt{font-size:14px;color:var(--navy-muted)}
 .prog-txt b{color:var(--on-navy);font-weight:600}
+.tour-bar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 10px 10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.tour-bar.old{border-color:var(--band)}
+.tb-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--band);animation:tbBlink 1.6s ease-in-out infinite}
+@keyframes tbBlink{50%{opacity:.35}}
+.tb-t{flex:1;min-width:0;display:grid;gap:1px;color:var(--on-navy)}
+.tb-t b{font-size:15px}
+.tb-t small{font-size:13px;color:var(--navy-muted)}
+.tb-end{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--red);color:var(--on-red);font:inherit;font-weight:700;font-size:15px}
+.tb-end svg.i,.tour-go svg.i{width:18px;height:18px;fill:currentColor}
+.tour-go{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 14px;min-height:56px;border-radius:12px;border:0;background:var(--band);color:#13203C;font:inherit;text-align:left}
+.tour-go svg.i{width:26px;height:26px}
+.tour-go span{display:grid;gap:1px}
+.tour-go b{font-size:17px;font-weight:800}
+.tour-go small{font-size:13px;font-weight:600;opacity:.8}
+@media (prefers-reduced-motion:reduce){.tb-dot{animation:none}}
 
 main{padding-block:16px 8px}
 .stack{display:grid;gap:16px}
@@ -224,6 +239,80 @@ td.r-al,th.r-al{text-align:right}
 .sou-chq{margin-top:8px}
 .sou .actions{margin-top:12px}
 .sou > .link{margin-top:8px}
+.sou-tal{margin:0 0 4px;font-size:13.5px;color:var(--muted)}
+.sou-tal b{color:var(--ink)}
+.tal{font-family:var(--f-display);font-weight:700;letter-spacing:.02em}
+.tal-list{list-style:none;margin:0;padding:0}
+.tal-list li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tal-list .tal{flex:none;font-size:17px;min-width:5.2em}
+.tal-m{flex:1;min-width:0}
+.tal-m small{display:block;color:var(--muted);font-size:13px}
+.tal-next{color:var(--muted)}
+.tal-mv{flex:none;display:flex;gap:4px;align-self:center}
+.tal-mv button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center}
+.tal-mv button:disabled{opacity:.3}
+.tal-mv svg.i{width:18px;height:18px}
+.tal-next .tal{color:var(--muted)}
+.sl-when .tal{margin-right:4px}
+/* money counter */
+.mcount{margin-top:8px}
+.cnt-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cnt-tot b{font-family:var(--f-display);font-size:28px;font-weight:700}
+.cnt-bar{height:14px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.cnt-bar i{display:block;height:100%;width:0;background:var(--warn);transition:width .25s ease,background .25s}
+.mcount[data-st="ok"] .cnt-bar i{background:var(--ok)}
+.mcount[data-st="high"] .cnt-bar i{background:var(--map-todo)}
+.cnt-msg{transform-origin:left center;margin:0 0 10px;font-weight:700;font-size:16px;color:var(--warn);min-height:1.4em}
+.mcount[data-st="ok"] .cnt-msg{color:var(--ok);font-size:19px}
+.mcount[data-st="high"] .cnt-msg{color:var(--map-todo)}
+.mcount[data-st="start"] .cnt-msg{color:var(--muted);font-weight:600}
+.cnt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt-t{position:relative}
+.cnt-add{width:100%;display:flex;align-items:center;gap:8px;padding:12px 42px 12px 10px;min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;touch-action:manipulation}
+.cnt-add:active{transform:scale(.97)}
+.cnt-t.pop .cnt-add{animation:cntPop .35s ease}
+@keyframes cntPop{40%{transform:scale(1.05)}}
+.bill,.coin{flex:none;display:grid;place-items:center;font-family:var(--f-display);font-weight:800}
+.bill{width:52px;height:34px;border-radius:6px;font-size:19px;border:2px solid rgba(0,0,0,.12)}
+.coin{width:40px;height:40px;border-radius:50%;margin:0 6px;font-size:17px}
+.m50{background:#F2A65A;color:#3F1F00}
+.m20{background:#7DA7E3;color:#0A2550}
+.m10{background:#E88A86;color:#460C0C}
+.m5{background:#B9C0AE;color:#262A20}
+.m2{background:#E8CD6E;color:#3A2E00;box-shadow:inset 0 0 0 6px #C9CED6}
+.m1{background:#C9CED6;color:#262A33;box-shadow:inset 0 0 0 6px #E8CD6E}
+.cnt-n{display:grid;line-height:1.1}
+.cnt-n b{font-family:var(--f-display);font-size:26px;font-weight:700}
+.cnt-n small{font-size:13px;color:var(--muted);white-space:nowrap}
+.cnt-minus{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.cnt-small{margin-top:12px}
+.cnt-msg.pop{animation:cntWin .6s ease}
+@keyframes cntWin{30%{transform:scale(1.12)}60%{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.cnt-t.pop .cnt-add,.cnt-msg.pop{animation:none}}
+/* rounds */
+.tour-times{margin-bottom:10px}
+.tour-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.tour-sum div{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.tour-sum b{display:block;font-family:var(--f-display);font-size:22px;font-weight:700}
+.tour-sum small{font-size:12.5px;color:var(--muted)}
+.tour-tal{margin:0 0 6px}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 8px;font-size:18px;flex-wrap:wrap}
+.step > span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--plate);color:var(--on-plate);display:grid;place-items:center;font-family:var(--f-display);font-weight:800}
+.tick-n{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tick-b{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;touch-action:manipulation}
+.tick-c{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.tick-c svg.i{width:18px;height:18px;stroke-width:3}
+.tick-b[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg)}
+.tick-b[aria-pressed="true"] .tick-c{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.tick-t{flex:1;min-width:0;display:grid;gap:1px}
+.tick-t small{color:var(--muted);font-size:13px}
+.tour-st{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:99px;background:var(--no-bg);color:var(--no);white-space:nowrap}
+.tour-st.now{background:var(--plate);color:var(--on-plate)}
+.tour-st.ok{background:var(--ok-bg);color:var(--ok)}
+.tour-st.bad,.tour-st.todo{background:var(--warn-bg);color:var(--warn)}
+.tour-row{width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:var(--ink)}
+.link.danger{color:var(--red)}
 .sou-seg button{flex-direction:column;line-height:1.05}
 .sou-seg button small{display:block;font-size:11px;font-weight:600;opacity:.85}
 .sou-seg button:disabled{opacity:.45;cursor:not-allowed}
@@ -378,13 +467,20 @@ button{touch-action:manipulation}
 .h-pris{fill:var(--map-done)}
 .h-refus,.h-skip{fill:var(--map-bg);stroke:var(--map-done);stroke-width:1.8}
 .h-sel{fill:none;stroke:var(--ink);stroke-width:2}
+.hp.h-todo,.hp.h-absent{stroke:var(--map-bg);stroke-width:1.5}
+.hp.h-pris{stroke:var(--map-bg);stroke-width:1}
+.hn{font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hn-todo{fill:var(--pill-todo-t)}
+.hn-absent{fill:var(--pill-absent-t)}
+.hn-pris{fill:var(--pill-done-t)}
+.hn-refus,.hn-skip{fill:var(--muted);font-weight:600}
 .msc{fill:none;stroke:var(--muted);stroke-width:1.5}
 .msc-t{font-size:11px;fill:var(--muted)}
 .map-ctl{display:flex;gap:8px;flex-wrap:wrap}
 .map-ctl button{min-width:46px;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:600}
 .map-ctl .fitb{font-size:15px}
 .map-ctl button.armed{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.map-n{position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--muted);pointer-events:none}
+.map-n{z-index:3;cursor:pointer;padding:0;color:var(--ink);transition:transform .2s;position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--muted);width:40px;height:40px}
 .map-n i{position:absolute;inset:3px;display:grid;justify-items:center}
 .map-n i::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--red)}
 .map-n span{margin-top:6px}
@@ -496,10 +592,12 @@ const ST = {todo: 'À faire', pris: 'Pris', refus: 'Refus', absent: 'À repasser
 const SKIP_REASONS = ['Pas de démarchage', 'Logement vide', 'Déjà pris (collègue)', 'Commerce / bureau', 'Chien', 'Accès fermé'];
 const AMOUNTS = [5, 10, 15, 20, 30, 50];
 const DENOMS = [50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01];
-const DEF_SETTINGS = {campaign: 'Calendrier 2027', seller: '', commune: 'Montivilliers', stock: 0, float: 0, rule: 'all', perCal: 0, pct: 100, soucheSize: 50, souche: 1};
+const DEF_SETTINGS = {campaign: 'Calendrier 2027', seller: '', commune: 'Montivilliers', stock: 0, float: 0, rule: 'all', perCal: 0, pct: 100, soucheSize: 50, souche: 1, soucheStart: '0278351'};
 
 const ICONS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   back: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>',
   nope: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
@@ -522,7 +620,7 @@ const ICONS = {
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
 /* ---------- state ---------- */
-const defaultMeta = () => ({settings: {...DEF_SETTINGS}, order: [], deposits: [], extra: [], cash: {}, passStart: 0, u: 0});
+const defaultMeta = () => ({settings: {...DEF_SETTINGS}, order: [], deposits: [], extra: [], cash: {}, tours: [], passStart: 0, u: 0});
 const newAddr = (n, door) => ({id: uid(), n: String(n), door: door || 0, st: 'todo', a: 0, pay: 'esp', k: 1, note: '', why: '', t: 0, tries: 0, avis: false, prev: null});
 let S = {meta: defaultMeta(), streets: {}};
 let demo = false;
@@ -540,6 +638,8 @@ function normMeta(m) {
   if (!Array.isArray(out.deposits)) out.deposits = [];
   if (!Array.isArray(out.extra)) out.extra = [];   // sales outside the tour (colleagues, family…)
   if (!out.cash || typeof out.cash !== 'object') out.cash = {};
+  if (!Array.isArray(out.tours)) out.tours = [];   // rounds: start and end time, pocket count, ticks
+  for (const d of DENOMS) if (d < 1 && +out.cash[d]) { out.cash.small = round2((+out.cash.small || 0) + d * out.cash[d]); delete out.cash[d]; }   // coins under 1 € are now one amount
   return out;
 }
 function normStreet(s) {
@@ -641,11 +741,12 @@ function loopSeq(li) {   // doors of one loop, in the walking order
   }
   return out;
 }
-const hasTrip = () => curRoute().loops.some(L => L.some(k => groupOf(k)));
+const LOOPS = false;   // the walking loops are kept in the data but no longer shown: Enzo builds his own rounds
+const hasTrip = () => LOOPS && curRoute().loops.some(L => L.some(k => groupOf(k)));
 const tourLoop = () => { const v = UI.trip; return Number.isInteger(v) && v >= 1 && v <= nLoops() && hasTrip() ? v : 0; };   // same choice as the Plan tab
 function nextDoors(count) {
   const res = [];
-  if (UI.ord !== 'streets') {
+  if (LOOPS && UI.ord !== 'streets') {
     const tl = tourLoop();
     for (const x of (tl ? loopSeq(tl - 1) : tripSeq())) if (eligible(x.a)) { res.push(x); if (res.length >= count) break; }
     return res;
@@ -754,7 +855,7 @@ function soucheText(o) {
     `${st.campaign || 'Calendriers'}${st.seller ? ' · ' + st.seller : ''}`,
     `Bilan de la souche ${o.n}${o.n < cur ? ' (terminée)' : o.n === cur ? ' (en cours)' : ''} · arrêté le ${new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})}`,
     '',
-    `Calendriers : ${o.cal} / ${souSize()}`,
+    `Calendriers : ${o.cal} / ${souSize()} (talons ${talonRange(o.n)})`,
     ...(o.exN ? [`  dont hors tournée : ${plural(o.exCal, 'calendrier')} pour ${eur(o.exSum, true)}`] : []),
     `Encaissé : ${eur(o.total, true)}`,
     `  Espèces : ${eur(o.esp, true)} (${plural(o.espN, 'vente')})`,
@@ -772,6 +873,7 @@ function souchePanel() {
     h += `<article class="sou${isCur ? ' cur' : ''}" aria-label="Souche ${o.n}">
       <div class="sou-head"><h3>Souche ${o.n}</h3><span class="sou-tag ${o.n < cur ? 'done' : isCur ? 'now' : ''}">${o.n < cur ? 'terminée' : isCur ? 'en cours' : 'à venir'}</span><span class="sou-cal num"><b>${o.cal}</b> / ${size}</span></div>
       <div class="sou-bar"><i style="width:${pct}%"></i></div>
+      <p class="sou-tal num">Talons ${talonRange(o.n)}${isCur && o.cal < size ? ` · prochain <b>${talonNum(o.n, o.cal + 1)}</b>` : ''}</p>
       <p class="sou-st ${stt.cls}">${stt.txt}</p>
       ${o.sales ? `<dl class="slip">
         <div class="tot"><dt>Encaissé</dt><dd>${eur(o.total, true)}</dd></div>
@@ -782,20 +884,155 @@ function souchePanel() {
         <div><dt>Moyenne par calendrier</dt><dd>${o.cal ? eur(o.total / o.cal, true) : '—'}</dd></div>
       </dl>
       ${o.chqN ? `<p class="hint sou-chq">Montants des chèques : ${o.chqL.map(v => eur(v, true)).join(' · ')}</p>` : ''}` : ''}
-      <div class="actions">${o.sales ? `<button class="btn" data-act="copySouche" data-v="${o.n}">${icon('copy')} Copier le bilan</button>` : ''}${isCur ? `<button class="btn${o.cal >= size ? ' btn-red' : ''}" data-act="closeSouche" data-confirm="Confirmer : souche ${o.n} terminée">Souche ${o.n} terminée</button>` : ''}</div>
+      <div class="actions">${o.sales ? `<button class="btn" data-act="souLines" data-v="${o.n}">${icon('list')} Voir la souche dans l’ordre</button><button class="btn" data-act="copySouche" data-v="${o.n}">${icon('copy')} Copier le bilan</button>` : ''}${isCur ? `<button class="btn${o.cal >= size ? ' btn-red' : ''}" data-act="closeSouche" data-confirm="Confirmer : souche ${o.n} terminée">Souche ${o.n} terminée</button>` : ''}</div>
       ${isCur && cur > 1 && !o.sales && souRoom(cur - 1) > 0 ? `<button class="link" data-act="backSouche">Revenir à la souche ${cur - 1}</button>` : ''}
     </article>`;
   }
   h += `<p class="hint">Touche Espèces, Chèques ou CB pour voir le détail des ventes et corriger un mode de paiement. Chaque vente notée va dans la souche en cours. Pour en déplacer une, ouvre sa fiche et choisis la souche. Taille des souches : onglet Secteur, rubrique Réglages.</p></section>`;
   return h;
 }
-function souSales(n, pay) {
+function souSales(n, pay) { return souLines(n).filter(x => x.pay === pay).sort((x, y) => y.t - x.t); }
+/* ---------- talons: each sale takes the next numbers of its souche, in the order it was noted ---------- */
+function allSales() {
   const L = [];
-  for (const s of Object.values(S.streets)) for (const a of s.addrs)
-    if (a.st === 'pris' && souOf(a) === n && (a.pay || 'esp') === pay) L.push({sid: s.id, aid: a.id, t: a.t || 0, what: numLabel(a) + ' ' + s.name, k: +a.k || 1, a: +a.a || 0, note: a.note || ''});
-  for (const e of S.meta.extra)
-    if (souOf(e) === n && (e.pay || 'esp') === pay) L.push({ex: e.id, t: e.t || 0, what: (e.who || 'Hors tournée') + ' · hors tournée', k: +e.k || 1, a: +e.a || 0, note: e.note || ''});
-  return L.sort((x, y) => y.t - x.t);
+  for (const s of Object.values(S.streets)) for (const a of s.addrs) if (a.st === 'pris') L.push({key: 'a' + a.id, sid: s.id, aid: a.id, t: a.ts || a.t || 0, o: a.ord != null ? a.ord : (a.ts || a.t || 0), k: +a.k || 1, a: +a.a || 0, pay: a.pay || 'esp', sc: souOf(a), what: numLabel(a) + ' ' + s.name, note: a.note || ''});
+  for (const e of S.meta.extra) L.push({key: 'e' + e.id, ex: e.id, t: e.ts || e.t || 0, o: e.ord != null ? e.ord : (e.ts || e.t || 0), k: +e.k || 1, a: +e.a || 0, pay: e.pay || 'esp', sc: souOf(e), what: (e.who || 'Hors tournée') + ' · hors tournée', note: e.note || ''});
+  return L;
+}
+function talonNum(n, pos) {   // printed number of the pos-th talon of souche n (souches follow each other)
+  const st = String(S.meta.settings.soucheStart || '').trim();
+  if (!/^\d{1,15}$/.test(st)) return String(pos);
+  return String(parseInt(st, 10) + (n - 1) * souSize() + pos - 1).padStart(st.length, '0');
+}
+function souLines(n, all) {
+  const L = (all || allSales()).filter(x => x.sc === n).sort((x, y) => x.o - y.o || x.t - y.t || (x.key < y.key ? -1 : 1));
+  let pos = 1;
+  for (const x of L) { x.from = pos; x.to = pos + x.k - 1; x.tal = talonNum(n, x.from) + (x.k > 1 ? '–' + talonNum(n, x.to).slice(-3) : ''); pos += x.k; }
+  return L;
+}
+function talonIndex(all) {
+  all = all || allSales(); const M = new Map();
+  for (const n of new Set(all.map(x => x.sc))) for (const x of souLines(n, all)) M.set(x.key, x);
+  return M;
+}
+const nextTalon = () => { const n = souCur(), u = souUsed(n); return u < souSize() ? talonNum(n, u + 1) : talonNum(n + 1, 1); };
+const talonRange = n => talonNum(n, 1) + ' → ' + talonNum(n, souSize());
+const hm = t => new Date(t).toTimeString().slice(0, 5);
+const dayShort = t => new Date(t).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'});
+function souLinesSheet() {
+  const n = SH.n, L = souLines(n), used = L.reduce((t, x) => t + x.k, 0), cur = souCur();
+  let h = sheetTitle(`Souche ${n} dans l’ordre`, `${used} / ${souSize()} calendriers · talons ${talonRange(n)}`);
+  if (L.length > 1) h += `<p class="hint">Une ligne n’est pas à la même place que sur ta souche papier ? Déplace-la avec les flèches.</p>`;
+  h += L.length ? `<ol class="tal-list">${L.map((x, i) => `<li><span class="tal num">${esc(x.tal)}</span><span class="tal-m"><b class="num">${eur(x.a, true)}</b> ${PAY_SHORT[x.pay]}<small>${esc(x.what)} · ${dayShort(x.t)} ${hm(x.t)}</small></span>${L.length > 1 ? `<span class="tal-mv"><button data-act="talMove" data-v="-1" data-k="${x.key}" aria-label="Monter ${esc(x.tal)}"${i ? '' : ' disabled'}>${icon('up')}</button><button data-act="talMove" data-v="1" data-k="${x.key}" aria-label="Descendre ${esc(x.tal)}"${i < L.length - 1 ? '' : ' disabled'}>${icon('down')}</button></span>` : ''}</li>`).join('')}
+      ${n === cur && used < souSize() ? `<li class="tal-next"><span class="tal num">${talonNum(n, used + 1)}</span><span class="tal-m">prochain talon à remplir</span></li>` : ''}</ol>`
+    : '<p class="hint">Aucune vente dans cette souche pour l’instant.</p>';
+  return h;
+}
+
+/* ---------- the money counter (a round's pocket, the whole cash box) ---------- */
+const COINS = [50, 20, 10, 5, 2, 1];
+function cntSum(c) { let v = +c.small || 0; for (const d of COINS) v += d * (+c[d] || 0); return round2(v); }
+function cntObj(sc) {
+  if (sc === 'cash') return S.meta.cash;
+  const T = SH && SH.kind === 'tour' ? tourById(SH.id) : null; if (!T) return null;
+  return T.count || (T.count = {});
+}
+function cntExpected(sc) {
+  if (sc === 'cash') return totals().cashExpected;
+  const T = SH && SH.kind === 'tour' ? tourById(SH.id) : null;
+  return T ? tourStats(T).esp : 0;
+}
+function counterHtml(sc, c, lead) {
+  return `<div class="mcount" data-scope="${sc}">
+    <div class="cnt-head"><span class="hint">${lead}</span><span class="cnt-tot"><b id="${sc}-tot" class="num">—</b><span class="hint" id="${sc}-exp"></span></span></div>
+    <div class="cnt-bar"><i id="${sc}-bar"></i></div>
+    <p class="cnt-msg" id="${sc}-msg" role="status" aria-live="polite"></p>
+    <div class="cnt-grid">${COINS.map(d => `<div class="cnt-t">
+      <button class="cnt-add" data-act="cnt" data-c="${sc}" data-v="${d}" data-d="1" aria-label="Ajouter ${d >= 5 ? 'un billet' : 'une pièce'} de ${d} €"><span class="${d >= 5 ? 'bill' : 'coin'} m${d}">${d}</span><span class="cnt-n"><b id="${sc}-n${d}" class="num">${+c[d] || 0}</b><small id="${sc}-s${d}">${eur((+c[d] || 0) * d)}</small></span></button>
+      <button class="cnt-minus" data-act="cnt" data-c="${sc}" data-v="${d}" data-d="-1" aria-label="Retirer ${d >= 5 ? 'un billet' : 'une pièce'} de ${d} €">−</button>
+    </div>`).join('')}</div>
+    <div class="field cnt-small"><label for="${sc}-small">Petite monnaie (pièces de moins de 1 €, en €)</label><input class="inp" id="${sc}-small" data-small="${sc}" inputmode="decimal" placeholder="0" value="${+c.small ? String(c.small).replace('.', ',') : ''}"></div>
+  </div>`;
+}
+function counterUpdate(sc, celebrate) {
+  const c = cntObj(sc); if (!c || !$('#' + sc + '-tot')) return;
+  const got = cntSum(c), exp = round2(cntExpected(sc)), any = got > 0 || COINS.some(d => +c[d]);
+  for (const d of COINS) { const n = $(`#${sc}-n${d}`), sm = $(`#${sc}-s${d}`); if (n) n.textContent = +c[d] || 0; if (sm) sm.textContent = eur((+c[d] || 0) * d); }
+  $('#' + sc + '-tot').textContent = eur(got, true);
+  $('#' + sc + '-exp').textContent = ' / ' + eur(exp, true) + ' attendus';
+  const bar = $('#' + sc + '-bar'), msg = $('#' + sc + '-msg'), diff = round2(got - exp), box = bar.closest('.mcount');
+  bar.style.width = (exp > 0 ? Math.min(100, got / exp * 100) : (got > 0 ? 100 : 0)) + '%';
+  const st = !any ? 'start' : Math.abs(diff) < 0.005 ? 'ok' : diff < 0 ? 'low' : 'high';
+  box.dataset.st = st;
+  msg.textContent = st === 'start' ? (exp > 0 ? 'Touche un billet ou une pièce pour l’ajouter' : 'Pas d’espèces attendues') : st === 'ok' ? 'Le compte est bon !' : st === 'low' ? 'Il manque ' + eur(-diff, true) : eur(diff, true) + ' de trop : recompte, ou vérifie une vente';
+  if (st === 'ok' && celebrate) { msg.classList.remove('pop'); void msg.offsetWidth; msg.classList.add('pop'); }
+}
+
+/* ---------- rounds: Enzo says when he starts and stops; every sale noted in between belongs to the round ---------- */
+const tours = () => S.meta.tours || (S.meta.tours = []);
+const tourOpen = () => tours().find(t => !t.end) || null;
+const tourById = id => tours().find(t => t.id === id) || null;
+function tourStats(T, all, tix) {
+  all = all || allSales(); tix = tix || talonIndex(all);
+  const end = T.end || Infinity;
+  const L = all.filter(x => x.t >= T.start && x.t <= end).map(x => Object.assign({}, x, tix.get(x.key) || {})).sort((a, b) => a.t - b.t);
+  const o = {L, cal: 0, total: 0, esp: 0, espN: 0, chq: [], cb: []};
+  for (const x of L) { o.cal += x.k; o.total += x.a; if (x.pay === 'chq') o.chq.push(x); else if (x.pay === 'cb') o.cb.push(x); else { o.esp += x.a; o.espN++; } }
+  o.total = round2(o.total); o.esp = round2(o.esp);
+  const by = {};
+  for (const x of L) { const r = by[x.sc] || (by[x.sc] = {n: x.sc, from: x.from, to: x.to}); r.from = Math.min(r.from, x.from); r.to = Math.max(r.to, x.to); }
+  o.talons = Object.values(by).sort((a, b) => a.n - b.n).map(r => `Souche ${r.n} · talon${r.to > r.from ? 's' : ''} ${talonNum(r.n, r.from)}${r.to > r.from ? ' → ' + talonNum(r.n, r.to) : ''}`);
+  return o;
+}
+function tourState(T, o) {
+  if (!T.end) return ['now', 'en cours'];
+  if (!T.done) return ['todo', 'à compter'];
+  const d = round2(cntSum(T.count || {}) - o.esp);
+  return Math.abs(d) < 0.005 ? ['ok', 'compte juste'] : ['bad', (d > 0 ? '+ ' : '− ') + eur(Math.abs(d), true)];
+}
+function tourStrip() {
+  if (demo) return '';
+  const T = tourOpen();
+  if (T) {
+    const o = tourStats(T), old = now() - T.start > 12 * 3600e3;
+    return `<div class="tour-bar${old ? ' old' : ''}"><span class="tb-dot" aria-hidden="true"></span><div class="tb-t"><b>${old ? 'Tournée ouverte depuis ' + dayShort(T.start) : 'En tournée depuis ' + hm(T.start)}</b><small class="num">${o.cal} cal. · ${eur(o.esp)} en poche · talon ${nextTalon()}</small></div><button class="tb-end" data-act="tourEnd">${icon('stop')} Terminer</button></div>`;
+  }
+  if (UI.tab !== 'tour' && UI.tab !== 'plan') return '';
+  return `<button class="tour-go" data-act="tourStart">${icon('play')}<span><b>Commencer une tournée</b><small class="num">Prochain talon ${nextTalon()}</small></span></button>`;
+}
+function tickRow(T, k, inner) {
+  const on = !!(T.chk && T.chk[k]);
+  return `<li><button class="tick-b" data-act="tick" data-v="${esc(k)}" aria-pressed="${on}"><span class="tick-c">${icon('check')}</span><span class="tick-t">${inner}</span></button></li>`;
+}
+function tourSheet() {
+  const T = tourById(SH.id); if (!T) { closeSheet(); return ''; }
+  const o = tourStats(T); T.count = T.count || {}; T.chk = T.chk || {};
+  const [stc, stl] = tourState(T, o);
+  let h = sheetTitle('Bilan de la tournée', `${new Date(T.start).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} · <span class="tour-st ${stc}">${stl}</span>`);
+  h += `<div class="row2 tour-times"><div class="field"><label for="tStart">Début</label><input class="inp" type="time" id="tStart" data-tt="start" value="${hm(T.start)}"></div><div class="field"><label for="tEnd">Fin</label><input class="inp" type="time" id="tEnd" data-tt="end" value="${T.end ? hm(T.end) : ''}"></div></div>`;
+  if (!T.end) h += `<button class="btn btn-red btn-wide" data-act="tourStop" style="margin-bottom:10px">${icon('stop')} Terminer la tournée maintenant</button>`;
+  h += `<div class="tour-sum"><div><b class="num">${o.cal}</b><small>calendrier${o.cal > 1 ? 's' : ''}</small></div><div><b class="num">${eur(o.total, true)}</b><small>encaissés</small></div><div><b class="num">${o.chq.length + o.cb.length}</b><small>chèques et CB</small></div></div>
+    <p class="hint tour-tal">${o.talons.length ? o.talons.join('<br>') : 'Aucune vente notée pendant cette tournée. Si tu as oublié de la commencer, avance l’heure de début.'}</p>`;
+  h += `<h3 class="step"><span>1</span>Compte ta poche</h3>` + counterHtml('tour', T.count, `${plural(o.espN, 'vente')} en espèces`);
+  const pc = o.chq.map(x => ['Chèque', x]).concat(o.cb.map(x => ['CB', x])), pcOk = pc.filter(([, x]) => T.chk['p' + x.key]).length;
+  h += `<h3 class="step"><span>2</span>Chèques et CB <small class="tick-n" id="tick-p">${pc.length ? pcOk + ' / ' + pc.length + ' vérifiés' : ''}</small></h3>`;
+  h += pc.length ? `<ul class="tick" data-grp="p">${pc.map(([l, x]) => tickRow(T, 'p' + x.key, `<b>${l} · <span class="num">${eur(x.a, true)}</span></b><small>${esc(x.what)} · ${hm(x.t)}</small>`)).join('')}</ul>` : '<p class="hint">Aucun chèque ni paiement CB pendant cette tournée.</p>';
+  const tOk = o.L.filter(x => T.chk['t' + x.key]).length;
+  h += `<h3 class="step"><span>3</span>Ta souche, talon par talon <small class="tick-n" id="tick-t">${o.L.length ? tOk + ' / ' + o.L.length + ' vérifiés' : ''}</small></h3>`;
+  h += o.L.length ? `<ul class="tick" data-grp="t">${o.L.map(x => tickRow(T, 't' + x.key, `<b><span class="num">${esc(x.tal)}</span> · <span class="num">${eur(x.a, true)}</span> ${PAY_SHORT[x.pay]}</b><small>${esc(x.what)} · ${hm(x.t)}</small>`)).join('')}</ul>` : '<p class="hint">Aucun talon utilisé pendant cette tournée.</p>';
+  h += `<div class="actions"><button class="btn btn-red" data-act="tourValid">${icon('check')} Valider le bilan</button><button class="btn" data-act="closeSheet">Plus tard</button></div>
+    <button class="link danger" data-act="tourDel" data-confirm="Supprimer cette tournée ? (les ventes restent)">Supprimer cette tournée</button>`;
+  return h;
+}
+function toursPanel() {
+  const L = tours().slice().sort((a, b) => b.start - a.start), all = allSales(), tix = talonIndex(all);
+  let h = `<section class="panel" id="toursPanel"><div class="panel-head"><h2>Mes tournées</h2>${tourOpen() || demo ? '' : `<button class="btn" data-act="tourStart">${icon('play')} Commencer</button>`}</div>`;
+  if (!L.length) h += '<p class="hint">Avant de partir, touche « Commencer une tournée » (en haut de Tournée ou du Plan), et « Terminer » au retour : tu comptes ta poche, tu coches tes chèques, tes CB et tes talons.</p>';
+  for (const T of L) {
+    const o = tourStats(T, all, tix), [c, l] = tourState(T, o);
+    h += `<button class="dep tour-row" data-act="tourOpen" data-id="${T.id}"><div><b>${dayShort(T.start)} · ${hm(T.start)} → ${T.end ? hm(T.end) : '…'}</b><small class="num">${plural(o.cal, 'calendrier')} · ${eur(o.total, true)} dont ${eur(o.esp, true)} en espèces</small></div><span class="tour-st ${c}">${l}</span></button>`;
+  }
+  return h + '</section>';
 }
 const PAY_LIST = {esp: 'Espèces', chq: 'Chèques', cb: 'CB'}, PAY_TO = {esp: 'Espèces', chq: 'Chèque', cb: 'CB'};
 function souListSheet() {
@@ -808,7 +1045,7 @@ function souListSheet() {
   let h = sheetTitle(`${PAY_LIST[SH.pay]} · souche ${SH.n}`, `${plural(all.length, 'vente')} · ${eur(sum, true)} · de la plus récente à la plus ancienne`);
   if (amts.length > 1) h += `<div class="chips sl-chips" role="group" aria-label="Montant"><button class="chip" data-act="souAmt" data-v="all" aria-pressed="${SH.amt === 'all'}">Tous</button>${amts.map(v => `<button class="chip" data-act="souAmt" data-v="${v}" aria-pressed="${+SH.amt === v && SH.amt !== 'all'}">${eur(v, v % 1 !== 0)} <small>${all.filter(x => round2(x.a) === v).length}</small></button>`).join('')}</div>`;
   h += L.length ? `<ul class="soul">${L.map(x => `<li>
-      <div class="sl-top"><span class="sl-when">${esc(when(x.t))}</span><b class="num">${eur(x.a, true)}</b></div>
+      <div class="sl-top"><span class="sl-when"><span class="tal num">${esc(x.tal)}</span> ${esc(when(x.t))}</span><b class="num">${eur(x.a, true)}</b></div>
       <div class="sl-what">${esc(x.what)}${x.k > 1 ? ' · ' + x.k + ' calendriers' : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
       <div class="sl-act"><span>Passer en</span>${others.map(k => `<button class="btn btn-sm" data-act="souPay" data-v="${k}" ${x.ex ? `data-ex="${x.ex}"` : `data-sid="${x.sid}" data-aid="${x.aid}"`}>${PAY_TO[k]}</button>`).join('')}</div>
     </li>`).join('')}</ul>` : `<p class="hint">Aucune vente ${SH.pay === 'esp' ? 'en espèces' : SH.pay === 'chq' ? 'par chèque' : 'en CB'} dans cette souche.</p>`;
@@ -1010,7 +1247,7 @@ function setAddr(sid, aid, patch, msg, bumpT, created) {
     sc = pl.sc;
   }
   Object.assign(a, patch); if (bumpT !== false) a.t = now();
-  if (a.st !== 'pris') delete a.sc; else a.sc = sc;
+  if (a.st !== 'pris') { delete a.sc; delete a.ts; delete a.ord; } else { a.sc = sc; a.ts = before.st === 'pris' ? (before.ts || before.t || a.t) : a.t; }
   const adv = a.st === 'pris' ? souAdvance() : null;
   skipped.delete(aid);
   touch('s_' + sid); render();
@@ -1036,7 +1273,7 @@ function renderHeader() {
     <div class="prog">
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Portes faites"><i style="width:${p}%"></i></div>
       <div class="prog-txt num"><b>${T.done}</b> / ${T.addr} portes faites · <b>${eur(T.total)}</b> encaissés · <b>${T.cal}</b> calendrier${T.cal > 1 ? 's' : ''}</div>
-    </div>`;
+    </div>${tourStrip()}`;
   setSync(P.sync === 'loading' || P.sync === 'offline' || P.sync === 'saving' ? P.sync : null);
 }
 function renderTabs() {
@@ -1074,7 +1311,7 @@ function viewTour(T) {
     <button data-act="pass" data-v="first" aria-pressed="${UI.pass === 'first'}">1<sup>er</sup> passage <span class="cnt">${T.todo}</span></button>
     <button data-act="pass" data-v="repass" aria-pressed="${UI.pass === 'repass'}">À repasser <span class="cnt">${T.absent}</span></button>
   </div>`;
-    h += `<div class="seg" role="group" aria-label="Ordre de passage">
+    if (LOOPS) h += `<div class="seg" role="group" aria-label="Ordre de passage">
     <button data-act="ord" data-v="loops" aria-pressed="${UI.ord !== 'streets'}">Mes boucles</button>
     <button data-act="ord" data-v="streets" aria-pressed="${UI.ord === 'streets'}">Rue par rue</button>
   </div>`;
@@ -1342,7 +1579,7 @@ function tripData() {
   return {loops, inLoop};
 }
 const nLoops = () => curRoute().loops.length;
-const tripView = () => (UI.trip === 'all' || (Number.isInteger(UI.trip) && UI.trip >= 1 && UI.trip <= nLoops())) ? UI.trip : 0;
+const tripView = () => !LOOPS ? 0 : (UI.trip === 'all' || (Number.isInteger(UI.trip) && UI.trip >= 1 && UI.trip <= nLoops())) ? UI.trip : 0;
 const tripMin = (m, doors) => Math.round(m / 1000 / 4 * 60 + doors * 1.5);
 const hmin = t => t >= 60 ? Math.floor(t / 60) + ' h ' + String(t % 60).padStart(2, '0') : t + ' min';
 const km = m => (m / 1000).toFixed(1).replace('.', ',') + ' km';
@@ -1378,7 +1615,7 @@ function tripHit(sx, sy) {
     const q = scr(st.raw), d = Math.hypot(q[0] - sx, q[1] - sy); if (d < bd) { bd = d; best = {key: st.key, li: L.li}; }
   }
   for (const o of MAPD.houses) if (!T.inLoop.has(o.key)) {
-    const x = (o.p[0] - MV.cx) * MV.k + MV.W / 2, y = (o.p[1] - MV.cy) * MV.k + MV.H / 2, d = Math.hypot(x - sx, y - sy);
+    const [x, y] = toScr(o.p), d = Math.hypot(x - sx, y - sy);
     if (d < bd) { bd = d; best = {key: o.key, li: null}; }
   }
   return best;
@@ -1431,19 +1668,28 @@ function mapData() {
   let b = null;
   if (all.length) { const xs = all.map(p => p[0]), ys = all.map(p => p[1]); b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
   let trip = null;
-  try { trip = tripData(); if (!trip.loops.some(L => L.stops.length)) trip = null; } catch (e) { trip = null; }
+  if (LOOPS) try { trip = tripData(); if (!trip.loops.some(L => L.stops.length)) trip = null; } catch (e) { trip = null; }
   return {houses, roads, ctx, paths, qm, missing, approx, b, trip};
 }
 function fitMap(W, H, keep) {
   const b = MAPD.b, pad = 26;
   const k = Math.min((W - 2 * pad) / Math.max(40, b[2] - b[0]), (H - 2 * pad) / Math.max(40, b[3] - b[1]));
   if (keep && MV) { Object.assign(MV, {W, H, fitK: k}); return; }
-  MV = {W, H, k, fitK: k, cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2};
+  MV = {W, H, k, fitK: k, cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, a: MV ? MV.a || 0 : 0};
+  if (MV.a) {   // keep the angle: fit the turned sector
+    const c = Math.cos(MV.a), s = Math.sin(MV.a), xs = [], ys = [];
+    for (const x of [b[0], b[2]]) for (const y of [b[1], b[3]]) { const dx = x - MV.cx, dy = y - MV.cy; xs.push(dx * c - dy * s); ys.push(dx * s + dy * c); }
+    MV.k = MV.fitK = Math.min((W - 2 * pad) / Math.max(40, Math.max(...xs) - Math.min(...xs)), (H - 2 * pad) / Math.max(40, Math.max(...ys) - Math.min(...ys)));
+  }
 }
 const clampK = k => Math.max(MV.fitK * 0.6, Math.min(9, k));
+const toScr = p => { const a = MV.a || 0, dx = p[0] - MV.cx, dy = p[1] - MV.cy, c = Math.cos(a), s = Math.sin(a); return [(dx * c - dy * s) * MV.k + MV.W / 2, (dx * s + dy * c) * MV.k + MV.H / 2]; };
+const pln = (sx, sy, V) => { V = V || MV; const a = V.a || 0, u = (sx - V.W / 2) / V.k, v = (sy - V.H / 2) / V.k, c = Math.cos(a), s = Math.sin(a); return [V.cx + u * c + v * s, V.cy - u * s + v * c]; };
+const normA = a => { a = a % (2 * Math.PI); if (a > Math.PI) a -= 2 * Math.PI; if (a <= -Math.PI) a += 2 * Math.PI; return a; };
+const upAng = d => { d = ((d + (MV.a || 0) * 180 / Math.PI) % 360 + 540) % 360 - 180; if (d > 90) d -= 180; if (d < -90) d += 180; return d.toFixed(1); };   // street names never upside down
 function zoomAt(sx, sy, f) {
-  const mx = MV.cx + (sx - MV.W / 2) / MV.k, my = MV.cy + (sy - MV.H / 2) / MV.k;
-  MV.k = clampK(MV.k * f); MV.cx = mx - (sx - MV.W / 2) / MV.k; MV.cy = my - (sy - MV.H / 2) / MV.k;
+  const m = pln(sx, sy); MV.k = clampK(MV.k * f);
+  const q = pln(sx, sy); MV.cx += m[0] - q[0]; MV.cy += m[1] - q[1];
   drawMap();
 }
 function labelAt(pts, at) {
@@ -1469,12 +1715,13 @@ function drawMap() {
   if (!wrap.dataset.sized) { wrap.style.height = want + 'px'; wrap.dataset.sized = '1'; }
   const H = wrap.clientHeight; if (!H) return;
   if (!MV || MV.reset) fitMap(W, H, false); else if (MV.W !== W || MV.H !== H) fitMap(W, H, true);
-  const k = MV.k, X = p => ((p[0] - MV.cx) * k + W / 2).toFixed(1), Y = p => ((p[1] - MV.cy) * k + H / 2).toFixed(1);
+  const k = MV.k, X = p => toScr(p)[0].toFixed(1), Y = p => toScr(p)[1].toFixed(1);
+  const comp = $('#mapN'); if (comp) comp.style.transform = `rotate(${((MV.a || 0) * 180 / Math.PI).toFixed(1)}deg)`;
   const path = pts => 'M' + pts.map(p => X(p) + ' ' + Y(p)).join('L');
   const bg = useBg();
   for (const img of document.querySelectorAll('#mapWrap .map-bg')) {   // Google background tiles, moved and scaled with the map (north up)
     const t = MAP_BGS[+img.dataset.i], tl = rot([t.x0, t.y1]);
-    img.style.transform = `translate(${X(tl)}px, ${Y(tl)}px) scale(${(t.res * k).toFixed(5)})`;
+    img.style.transform = `translate(${X(tl)}px, ${Y(tl)}px) rotate(${((MV.a || 0) * 180 / Math.PI).toFixed(2)}deg) scale(${(t.res * k).toFixed(5)})`;
   }
   const rc = rot([RING[0], RING[1]]);
   let h = '';
@@ -1500,11 +1747,11 @@ function drawMap() {
     for (const r of MAPD.roads) {
       if (seen.has(r.sid)) continue; seen.add(r.sid);
       const L = labelAt(r.pts), name = k < 1.1 ? r.name.replace(/^(Rue|Avenue|Impasse|Allée)\s+/i, '') : r.name;
-      h += `<text class="ml${r.cur ? ' ml-cur' : ''}" text-anchor="middle" dominant-baseline="central" transform="translate(${X([L.x, L.y])} ${Y([L.x, L.y])}) rotate(${L.ang.toFixed(1)})">${esc(name)}</text>`;
+      h += `<text class="ml${r.cur ? ' ml-cur' : ''}" text-anchor="middle" dominant-baseline="central" transform="translate(${X([L.x, L.y])} ${Y([L.x, L.y])}) rotate(${upAng(L.ang)})">${esc(name)}</text>`;
     }
     for (const r of MAPD.ctx) if (r.name) {
       const L = labelAt(r.pts, r.at);
-      h += `<text class="ml ml-ctx" text-anchor="middle" dominant-baseline="central" transform="translate(${X([L.x, L.y])} ${Y([L.x, L.y])}) rotate(${L.ang.toFixed(1)})">${esc(r.name)}</text>`;
+      h += `<text class="ml ml-ctx" text-anchor="middle" dominant-baseline="central" transform="translate(${X([L.x, L.y])} ${Y([L.x, L.y])}) rotate(${upAng(L.ang)})">${esc(r.name)}</text>`;
     }
   }
   // walking loops: route along the streets, arrows, then numbered steps on the houses
@@ -1526,14 +1773,24 @@ function drawMap() {
   const R = Math.max(3.2, Math.min(9, 1.4 * k + 2.2)), BR = Math.max(7, Math.min(13, R + 3.5));
   const order = {pris: 0, refus: 0, skip: 0, todo: 1, absent: 2};
   const hs = MAPD.houses.slice().sort((a, b) => order[a.st] - order[b.st]);
+  const PILL = !shown.length && k >= 1.5, fs = Math.max(10, Math.min(14, 4 + 3.2 * k)), ph = fs * 1.5;
   for (const o of hs) {
     if (badge.has(o.key)) continue;   // drawn below as a numbered step
     const x = X(o.p), y = Y(o.p), hot = o.st === 'todo' || o.st === 'absent', r = hot ? R : R * 0.8;
+    const isSel = (mapSel && mapSel.sid === o.sid && mapSel.n === o.n) || sel === o.key;
+    if (PILL) {   // close up: the house number written in its coloured marker
+      const w = Math.max(ph, String(o.lbl).length * fs * 0.6 + fs * 0.8), x0 = (+x - w / 2).toFixed(1), y0 = (+y - ph / 2).toFixed(1);
+      if (o.st === 'absent') h += `<rect class="h-ring" x="${(+x - w / 2 - 3).toFixed(1)}" y="${(+y - ph / 2 - 3).toFixed(1)}" width="${(w + 6).toFixed(1)}" height="${(ph + 6).toFixed(1)}" rx="${(ph / 2 + 3).toFixed(1)}"/>`;
+      h += `<rect class="hp h-${o.st}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" x="${x0}" y="${y0}" width="${w.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(ph / 2).toFixed(1)}"/>`;
+      h += `<text class="hn hn-${o.st}" x="${x}" y="${(+y + fs * 0.05).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}">${esc(o.lbl)}</text>`;
+      if (isSel) h += `<rect class="h-sel" x="${(+x - w / 2 - 5).toFixed(1)}" y="${(+y - ph / 2 - 5).toFixed(1)}" width="${(w + 10).toFixed(1)}" height="${(ph + 10).toFixed(1)}" rx="${(ph / 2 + 5).toFixed(1)}"/>`;
+      continue;
+    }
     const dim = shown.length && view !== 'all' && T.inLoop.has(o.key), out = shown.length && !T.inLoop.has(o.key);
     if (o.st === 'absent') h += `<circle class="h-ring${dim ? ' dim' : ''}" cx="${x}" cy="${y}" r="${(r + 3).toFixed(1)}"/>`;
     h += `<circle class="h-${o.st}${dim ? ' dim' : ''}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/>`;
     if (out) h += `<circle class="h-out" cx="${x}" cy="${y}" r="${(r + 4).toFixed(1)}"/>`;
-    if ((mapSel && mapSel.sid === o.sid && mapSel.n === o.n) || sel === o.key) h += `<circle class="h-sel" cx="${x}" cy="${y}" r="${(r + 6).toFixed(1)}"/>`;
+    if (isSel) h += `<circle class="h-sel" cx="${x}" cy="${y}" r="${(r + 6).toFixed(1)}"/>`;
   }
   if (shown.length) {
     const nx = tripNext();
@@ -1558,7 +1815,7 @@ function drawMap() {
     h += `<circle class="qm" cx="${x}" cy="${y}" r="${QR.toFixed(1)}"/><text class="qm-t" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${(QR * 1.25).toFixed(1)}">?</text>`;
   }
   if (mapPend) h += `<circle class="h-pend" cx="${X(mapPend)}" cy="${Y(mapPend)}" r="9"/><circle class="h-todo" cx="${X(mapPend)}" cy="${Y(mapPend)}" r="${R.toFixed(1)}"/>`;
-  if (k >= 1.5) for (const o of hs) {
+  if (k >= 1.5 && !PILL) for (const o of hs) {
     const hot = o.st === 'todo' || o.st === 'absent', b = badge.has(o.key), dim = shown.length && view !== 'all' && !b && T.inLoop.has(o.key);
     h += `<text class="mn${hot ? ' mn-hot' : ''}${dim ? ' dim' : ''}" x="${(+X(o.p) + (b ? BR : R) + 2.5).toFixed(1)}" y="${(+Y(o.p) + 3.5).toFixed(1)}">${esc(o.lbl)}</text>`;
   }
@@ -1570,7 +1827,7 @@ function drawMap() {
 function mapHit(sx, sy) {
   let best = null, bd = 26;
   for (const o of MAPD.houses.concat(MAPD.qm)) {
-    const x = (o.p[0] - MV.cx) * MV.k + MV.W / 2, y = (o.p[1] - MV.cy) * MV.k + MV.H / 2, d = Math.hypot(x - sx, y - sy);
+    const [x, y] = toScr(o.p), d = Math.hypot(x - sx, y - sy);
     if (d < bd) { bd = d; best = o; }
   }
   return best;
@@ -1588,12 +1845,12 @@ function bindMap() {
   const pts = new Map(); let st = null, moved = false;
   const snap = () => {
     const a = [...pts.values()], r = wrap.getBoundingClientRect();
-    st = {cx: MV.cx, cy: MV.cy, k: MV.k, r, a: a.map(p => ({...p}))};
-    if (a.length >= 2) { st.d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1; st.m = {x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2}; }
+    st = {cx: MV.cx, cy: MV.cy, k: MV.k, ang: MV.a || 0, W: MV.W, H: MV.H, r, a: a.map(p => ({...p}))};
+    if (a.length >= 2) { st.d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1; st.m = {x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2}; st.t = Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x); }
   };
   const frame = () => { if (!mapRaf) mapRaf = requestAnimationFrame(() => { mapRaf = 0; drawMap(); }); };
   wrap.addEventListener('pointerdown', e => {
-    if (e.target.closest('.map-ctl') || e.target.closest('.map-banner') || !MV) return;
+    if (e.target.closest('.map-ctl') || e.target.closest('.map-banner') || e.target.closest('.map-n') || !MV) return;
     try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
     pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 1) moved = false; snap();
   });
@@ -1604,13 +1861,15 @@ function bindMap() {
     if (a.length === 1) {
       const dx = a[0].x - st.a[0].x, dy = a[0].y - st.a[0].y;
       if (!moved && Math.hypot(dx, dy) < 7) return;
-      moved = true; MV.cx = st.cx - dx / MV.k; MV.cy = st.cy - dy / MV.k;
+      moved = true; const c = Math.cos(st.ang), s = Math.sin(st.ang);
+      MV.cx = st.cx - (dx * c + dy * s) / MV.k; MV.cy = st.cy - (-dx * s + dy * c) / MV.k;
     } else {
       moved = true;
       const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), m = {x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2};
-      const k = clampK(st.k * d / st.d);
-      const mx = st.cx + (st.m.x - st.r.left - MV.W / 2) / st.k, my = st.cy + (st.m.y - st.r.top - MV.H / 2) / st.k;
-      MV.k = k; MV.cx = mx - (m.x - st.r.left - MV.W / 2) / k; MV.cy = my - (m.y - st.r.top - MV.H / 2) / k;
+      const P = pln(st.m.x - st.r.left, st.m.y - st.r.top, {cx: st.cx, cy: st.cy, k: st.k, a: st.ang, W: st.W, H: st.H});
+      MV.k = clampK(st.k * d / st.d);
+      MV.a = normA(st.ang + Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x) - st.t);
+      const q = pln(m.x - st.r.left, m.y - st.r.top); MV.cx += P[0] - q[0]; MV.cy += P[1] - q[1];
     }
     frame();
   });
@@ -1620,7 +1879,7 @@ function bindMap() {
     pts.delete(e.pointerId);
     if (e.type === 'pointerup' && wasSingle && !moved && st) {
       const sx = e.clientX - st.r.left, sy = e.clientY - st.r.top;
-      const q = [MV.cx + (sx - MV.W / 2) / MV.k, MV.cy + (sy - MV.H / 2) / MV.k];
+      const q = pln(sx, sy);
       const o = mapMode ? null : mapHit(sx, sy);
       if (mapMode && (mapMode.kind === 'order' || mapMode.kind === 'car')) orderTap(sx, sy, q);
       else if (mapMode && mapMode.kind === 'add') { mapPend = q; drawMap(); openSheet({kind: 'addHouse', q, sid: nearestStreet(q)}); }
@@ -1631,7 +1890,7 @@ function bindMap() {
         MAPD = mapData(); drawMap(); openSheet({kind: 'mapHouse'});
       }
     }
-    if (pts.size) snap(); else st = null;
+    if (pts.size) snap(); else { st = null; if (MV && MV.a && Math.abs(MV.a) < 5 * Math.PI / 180) { MV.a = 0; frame(); } }   // close to north: back to north
   };
   wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
   wrap.addEventListener('wheel', e => { if (!MV) return; e.preventDefault(); const r = wrap.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, {passive: false});
@@ -1701,12 +1960,12 @@ function viewPlan(T) {
     }
     const bg = useBg();
     h += `<div class="map-wrap${mapMode ? ' adding' : ''}${bg ? ' bg-on' : ''}" id="mapWrap">${bg ? MAP_BGS.map((t, i) => `<img${i ? '' : ' id="mapBg"'} class="map-bg" data-i="${i}" src="${t.src}" alt="" width="${t.w}" height="${t.h}" style="width:${t.w}px;height:${t.h}px" draggable="false">`).join('') : ''}<svg id="mapSvg" role="img" aria-label="Plan du secteur : maisons à passer en bleu, à repasser en orange, déjà faites en gris"></svg>${bg ? '<span class="map-attr">© Google</span>' : ''}
-      <div class="map-n" aria-hidden="true" style="transform:rotate(${(MAP_TH * 180 / Math.PI).toFixed(0)}deg)"><i></i><span>N</span></div>${banner}
+      <button class="map-n" id="mapN" data-act="mNorth" aria-label="Remettre le nord en haut" style="transform:rotate(${((MV && MV.a) || 0) * 180 / Math.PI}deg)"><i></i><span>N</span></button>${banner}
       </div>
       ${mapMode && (mapMode.kind === 'order' || mapMode.kind === 'car')
         ? `<div class="map-ctl"><button data-act="mz" data-v="-1" aria-label="Dézoomer">−</button><button data-act="mz" data-v="1" aria-label="Zoomer">+</button><button class="fitb" data-act="tripUndo"${tripUndo.length ? '' : ' disabled'}>${icon('back')} Annuler</button>${v !== 'all' ? `<button class="fitb" data-act="tripRev">⇄ Inverser le sens</button>` : ''}<button class="fitb" data-act="tripCar">${icon('pin')} Déplacer la voiture</button><button class="fitb" data-act="tripReset" data-confirm="Confirmer : revenir au trajet calculé">Trajet calculé</button><button class="fitb armed" data-act="tripDone">${icon('check')} Terminer</button></div>`
-        : `<div class="map-ctl"><button data-act="mz" data-v="-1" aria-label="Dézoomer">−</button><button data-act="mz" data-v="1" aria-label="Zoomer">+</button><button class="fitb" data-act="mfit">${icon('fit')} Tout le secteur</button>${v ? `<button class="fitb" data-act="tripEdit">${icon('route')} Modifier l’ordre</button>` : ''}<button class="fitb${mapMode && mapMode.kind === 'add' ? ' armed' : ''}" data-act="mAdd">${icon('plus')} Ajouter une maison</button><button class="fitb" data-act="mBg">${bg ? 'Plan simple' : 'Fond Google'}</button></div>`}
-      <p class="map-note">Touche une maison pour la noter. Pince ou utilise + et − pour zoomer : les numéros apparaissent de près. ${MAPD.qm.length ? 'Un « ? » est une maison sans numéro connu : touche-le pour indiquer son numéro. ' : ''}Les pointillés sont le passage piéton. Une maison manque ? « Ajouter une maison », puis touche son emplacement.</p>${tripSum}${mapMode && mapMode.kind === 'order' ? '<p class="map-note">Pour changer l’ordre : touche la maison à déplacer, puis celle après laquelle tu veux passer. « En premier » la met en tête de boucle. En vue « Toutes », tu peux aussi faire passer une maison d’une boucle à l’autre. Le chemin entre deux maisons suit les rues tout seul.</p>' : ''}`;
+        : `<div class="map-ctl"><button data-act="mz" data-v="-1" aria-label="Dézoomer">−</button><button data-act="mz" data-v="1" aria-label="Zoomer">+</button><button class="fitb" data-act="mfit">${icon('fit')} Tout le secteur</button><button class="fitb" data-act="mAlign">${icon('up')} Sens de la rue</button>${v ? `<button class="fitb" data-act="tripEdit">${icon('route')} Modifier l’ordre</button>` : ''}<button class="fitb${mapMode && mapMode.kind === 'add' ? ' armed' : ''}" data-act="mAdd">${icon('plus')} Ajouter une maison</button><button class="fitb" data-act="mBg">${bg ? 'Plan simple' : 'Fond Google'}</button></div>`}
+      <p class="map-note">Touche une maison pour la noter. Pince ou utilise + et − pour zoomer : de près, chaque maison affiche son numéro. Tourne avec deux doigts, ou « Sens de la rue » pour mettre la rue du milieu de la carte à la verticale ; touche le N pour remettre le nord en haut. ${MAPD.qm.length ? 'Un « ? » est une maison sans numéro connu : touche-le pour indiquer son numéro. ' : ''}Les pointillés sont le passage piéton. Une maison manque ? « Ajouter une maison », puis touche son emplacement.</p>${tripSum}${mapMode && mapMode.kind === 'order' ? '<p class="map-note">Pour changer l’ordre : touche la maison à déplacer, puis celle après laquelle tu veux passer. « En premier » la met en tête de boucle. En vue « Toutes », tu peux aussi faire passer une maison d’une boucle à l’autre. Le chemin entre deux maisons suit les rues tout seul.</p>' : ''}`;
   }
   if (MAPD.missing.length) h += `<p class="map-note">Pas encore placés sur le plan : ${MAPD.missing.map(m => esc(m.s.name) + ' (' + m.miss + ')').join(', ')}. Avec « Ajouter une maison », tape leur numéro pour les placer.</p>`;
   if (MAPD.approx) h += `<p class="map-note">${MAPD.approx} numéro${MAPD.approx > 1 ? 's' : ''} ajouté${MAPD.approx > 1 ? 's' : ''} à la main : position estimée entre les maisons voisines.</p>`;
@@ -1719,7 +1978,7 @@ function nextCard(cur, rest) {
   const {s, a} = cur;
   const list = orderedStreets(), idx = list.indexOf(s) + 1;
   const left = s.addrs.filter(eligible).length;
-  const tp = UI.ord !== 'streets' ? tripPos(tripKey(s.id, a.n)) : null;
+  const tp = LOOPS && UI.ord !== 'streets' ? tripPos(tripKey(s.id, a.n)) : null;
   const side = sideOf(a);
   const ds = `data-sid="${s.id}" data-aid="${a.id}"`;
   const tries = UI.pass === 'repass' ? `<span class="tag warn">${(a.tries || 1) + 1}<sup>e</sup> passage</span>` : '';
@@ -1800,6 +2059,12 @@ function viewCaisse(T) {
   const handLbl = T.hand >= 0 ? 'Reste à remettre au trésorier' : 'Le trésorier te doit';
   h += `<section class="due" aria-label="${handLbl}"><span class="eyebrow">${handLbl}</span><span class="due-amt">${eur(Math.abs(T.hand), true)}</span>
     <p>À reverser : ${eur(T.due, true)} (${esc(ruleText())})${T.cb ? ' · déjà reçu par l’amicale en CB : ' + eur(T.cb, true) : ''}${T.paid ? ' · déjà remis : ' + eur(T.paid, true) : ''}</p></section>`;
+  h += toursPanel();
+  h += `<details class="panel" id="cashBox" data-keep="cash" ${UI.det.cash === false ? '' : 'open'}><summary><h2>Compter ma caisse</h2>${icon('chev')}</summary>
+    <p class="hint">Toutes tes espèces : fond de caisse ${eur(+st.float || 0, true)} + espèces encaissées${T.paidEsp ? ' − espèces déjà remises' : ''}. ${T.chqHand ? 'Tu dois aussi avoir <b class="num">' + eur(T.chqHand, true) + '</b> en chèques.' : ''}</p>
+    ${counterHtml('cash', S.meta.cash, 'Ta caisse')}
+    <button class="link" data-act="clearCash" data-confirm="Remettre le comptage à zéro ?">Remettre le comptage à zéro</button>
+  </details>`;
   h += souchePanel();
   h += `<section class="panel"><div class="panel-head"><h2>Bordereau</h2><span class="hint">${T.pris} foyer${T.pris > 1 ? 's' : ''}${T.extraN ? ' + ' + T.extraN + ' hors tournée' : ''}</span></div>
     <dl class="slip">
@@ -1830,16 +2095,13 @@ function viewCaisse(T) {
     ${deps.length ? deps.map(d => `<div class="dep"><div><b class="num">${eur(d.a, true)}</b> · ${{esp: 'espèces', chq: 'chèques', vir: 'virement'}[d.type] || ''}<small>${new Date(d.t).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})}${d.note ? ' · ' + esc(d.note) : ''}</small></div><button class="link" data-act="delDeposit" data-id="${d.id}" data-confirm="Supprimer ?">Retirer</button></div>`).join('')
       : '<p class="hint">Note ici chaque somme que tu remets en cours de campagne : le reste à remettre se met à jour.</p>'}
   </section>`;
-  h += `<details class="panel" id="cashBox" data-keep="cash" ${UI.det.cash ? 'open' : ''}><summary><h2>Compter ma caisse</h2>${icon('chev')}</summary>
-    <p class="hint">Tu devrais avoir <b class="num">${eur(T.cashExpected, true)}</b> en espèces (fond de caisse ${eur(+st.float || 0, true)} + espèces encaissées${T.paidEsp ? ' − espèces déjà remises' : ''}) et <b class="num">${eur(T.chqHand, true)}</b> en chèques.</p>
-    <div class="cash">${DENOMS.map(d => `<label><span>${d >= 1 ? d + ' €' : Math.round(d * 100) + ' c'}</span><input inputmode="numeric" pattern="[0-9]*" id="cash-${String(d).replace('.', '_')}" data-cash="${d}" value="${S.meta.cash[d] || ''}" placeholder="0" aria-label="Nombre de ${d >= 1 ? d + ' euros' : Math.round(d * 100) + ' centimes'}"></label>`).join('')}</div>
-    <dl class="slip"><div><dt>Compté</dt><dd id="cashCounted">—</dd></div><div class="tot"><dt>Écart</dt><dd id="cashDiff">—</dd></div></dl>
-    <button class="link" data-act="clearCash">Remettre le comptage à zéro</button>
-  </details>`;
+
   h += statsPanel(T);
   return h;
 }
+function fillCounters() { if ($('#cash-tot')) counterUpdate('cash'); if ($('#tour-tot')) counterUpdate('tour'); }
 function updateCash() {
+  counterUpdate('cash');
   const T = totals();
   let c = 0; for (const d of DENOMS) c += d * (+S.meta.cash[d] || 0);
   c = round2(c);
@@ -1923,6 +2185,7 @@ function viewSector(T) {
       <div class="field"><label for="setSouSize">Calendriers par souche</label><input class="inp" id="setSouSize" data-set="soucheSize" data-int="1" inputmode="numeric" value="${st.soucheSize || ''}" placeholder="50"></div>
       <div class="field"><label for="setSouCur">Souche en cours</label><input class="inp" id="setSouCur" data-set="souche" data-int="1" inputmode="numeric" value="${souCur()}" placeholder="1"></div>
     </div>
+    <div class="field"><label for="setSouStart">Numéro du 1er talon de la souche 1</label><input class="inp num" id="setSouStart" data-set="soucheStart" inputmode="numeric" value="${esc(st.soucheStart || '')}" placeholder="0278351"><p class="hint">Les souches suivantes continuent : souche 2 = ${talonNum(2, 1)}, souche 3 = ${talonNum(3, 1)}.</p></div>
     <div class="field"><span class="lbl">Ce que tu reverses au trésorier</span>
       <div class="seg" role="group" aria-label="Règle de reversement">
         <button data-act="setRule" data-v="all" aria-pressed="${st.rule === 'all'}">Tout</button>
@@ -2024,6 +2287,10 @@ function renderSheet() {
       ${SH.id ? `<div class="sh-foot"><button class="link" data-act="exDel" data-confirm="Confirmer la suppression">${icon('x')} Supprimer cette vente</button></div>` : ''}`;
   } else if (SH.kind === 'souList') {
     h = souListSheet();
+  } else if (SH.kind === 'souLines') {
+    h = souLinesSheet();
+  } else if (SH.kind === 'tour') {
+    h = tourSheet(); if (!SH) return;
   } else if (SH.kind === 'deposit') {
     h = sheetTitle('Remise au trésorier', 'Somme donnée en cours de campagne') +
       `<div class="field"><label for="depAmt">Montant (€)</label><input class="inp" id="depAmt" inputmode="decimal" placeholder="0"></div>
@@ -2058,6 +2325,7 @@ function renderSheet() {
       `<textarea class="inp" id="copyArea" rows="12" readonly>${esc(SH.text)}</textarea>`;
   }
   el.innerHTML = h;
+  fillCounters();
   if (SH.kind === 'copy') { const t = $('#copyArea'); t.focus(); t.select(); }
   if (SH.kind === 'newStreet') setTimeout(() => { const f = $('#qnName'); if (f) f.focus(); }, 60);
   if (SH.kind === 'addHouse') setTimeout(() => { const f = $('#ahNum'); if (f) f.focus(); }, 60);
@@ -2224,6 +2492,7 @@ function mergeData(obj) {
   m.order = [...new Set((mNewer ? inMeta.order.concat(m.order) : m.order.concat(inMeta.order)))].filter(id => S.streets[id]);
   m.qx = [...new Set([...(m.qx || []), ...(inMeta.qx || [])])];
   m.deposits = deps; m.extra = ex;
+  m.tours = union(m.tours || [], inMeta.tours || [])[0];
   touch('meta'); render();
   if (!upd && !add && !ne) { toast('Rien de nouveau dans ce fichier : tout était déjà à jour'); return; }
   toast(`Données récupérées : ${upd} porte${upd > 1 ? 's' : ''} mise${upd > 1 ? 's' : ''} à jour, ${add} ajoutée${add > 1 ? 's' : ''}${newSt ? ' (' + newSt + ' rue' + (newSt > 1 ? 's' : '') + ')' : ''}${ne ? ', ' + ne + ' vente' + (ne > 1 ? 's' : '') + ' hors tournée' : ''}`);
@@ -2280,6 +2549,22 @@ document.addEventListener('click', e => {
     case 'mode': UI.mode = v; saveUI(); renderView(); break;
     case 'mz': if (MV) { zoomAt(MV.W / 2, MV.H / 2, +v > 0 ? 1.6 : 1 / 1.6); } break;
     case 'mfit': if (MV) { MV.reset = true; drawMap(); } break;
+    case 'mNorth': if (MV) { const P = pln(MV.W / 2, MV.H / 2); MV.a = 0; MV.cx = P[0]; MV.cy = P[1]; drawMap(); } break;
+    case 'mAlign': {   // turn the map so that the street in the middle of the map runs up the screen
+      if (!MV || !MAPD) break;
+      const C = [MV.cx, MV.cy]; let best = null;
+      for (const r of MAPD.roads) for (let i = 1; i < r.pts.length; i++) {
+        const A = r.pts[i - 1], B = r.pts[i], vx = B[0] - A[0], vy = B[1] - A[1], L2 = vx * vx + vy * vy; if (!L2) continue;
+        const t = Math.max(0, Math.min(1, ((C[0] - A[0]) * vx + (C[1] - A[1]) * vy) / L2)), x = A[0] + t * vx, y = A[1] + t * vy, d = Math.hypot(C[0] - x, C[1] - y);
+        if (!best || d < best.d) best = {d, x, y, vx, vy, name: r.name};
+      }
+      if (!best) break;
+      let a = normA(-Math.PI / 2 - Math.atan2(best.vy, best.vx));
+      const a2 = normA(a + Math.PI); if (Math.abs(normA(a2 - (MV.a || 0))) < Math.abs(normA(a - (MV.a || 0)))) a = a2;   // the closest of the two ways
+      MV.a = a; MV.cx = best.x; MV.cy = best.y; MV.k = Math.max(MV.k, Math.min(9, 3)); drawMap();
+      toast(`Carte dans le sens de la ${best.name || 'rue'}`.replace('la Rue', 'la rue').replace('la Avenue', 'l’avenue'));
+      break;
+    }
     case 'mAdd': mapMode = mapMode && mapMode.kind === 'add' ? null : {kind: 'add'}; mapPend = null; renderView(); break;
     case 'mCancel': mapMode = null; mapPend = null; renderView(); break;
     case 'mBg': UI.bg = useBg() ? 'simple' : 'google'; bgFail = false; saveUI(); renderView(); break;
@@ -2524,7 +2809,51 @@ document.addEventListener('click', e => {
       touch('meta'); closeSheet(); render(); toast(`Remise de ${eur(val, true)} notée`); break;
     }
     case 'delDeposit': confirmTap(b, () => { const i = S.meta.deposits.findIndex(d => d.id === b.dataset.id); if (i >= 0) { S.meta.deposits.splice(i, 1); touch('meta'); render(); } }); break;
-    case 'clearCash': S.meta.cash = {}; touch('meta'); document.querySelectorAll('[data-cash]').forEach(i => { i.value = ''; }); updateCash(); break;
+    case 'clearCash': confirmTap(b, () => { S.meta.cash = {}; touch('meta'); renderView(); }); break;
+    case 'cnt': { const c = cntObj(b.dataset.c); if (!c) break; const d = +v; c[d] = Math.max(0, (+c[d] || 0) + (+b.dataset.d)); touch('meta'); counterUpdate(b.dataset.c, true); if (+b.dataset.d > 0) { const t = b.closest('.cnt-t'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); } break; }
+    case 'souLines': openSheet({kind: 'souLines', n: +v}); break;
+    case 'talMove': {
+      const L = souLines(SH.n), i = L.findIndex(x => x.key === b.dataset.k), j = i + (+v);
+      if (i < 0 || j < 0 || j >= L.length) break;
+      const obj = x => x.ex ? S.meta.extra.find(e => e.id === x.ex) : findAddr(x.sid, x.aid).a, doc = x => x.ex ? 'meta' : 's_' + x.sid;
+      let oi = L[i].o, oj = L[j].o; if (oi === oj) oj += +v;
+      const A = obj(L[i]), B = obj(L[j]); if (!A || !B) break;
+      A.ord = oj; B.ord = oi; touch(doc(L[i])); touch(doc(L[j]));
+      render(); renderSheet();
+      const btn = $(`[data-act="talMove"][data-k="${b.dataset.k}"][data-v="${v}"]`) || $(`[data-act="talMove"][data-k="${b.dataset.k}"]`); if (btn) btn.focus();
+      break;
+    }
+    case 'tourStart': {
+      if (tourOpen()) break;
+      const T = {id: uid(), start: now(), end: 0, count: {}, chk: {}}; tours().push(T); touch('meta'); render();
+      toast(`Tournée commencée à ${hm(T.start)} · prochain talon ${nextTalon()}`, () => { const i = tours().indexOf(T); if (i >= 0) tours().splice(i, 1); touch('meta'); render(); });
+      break;
+    }
+    case 'tourEnd': { const T = tourOpen(); if (!T) break; T.end = now(); touch('meta'); render(); openSheet({kind: 'tour', id: T.id}); break; }
+    case 'tourStop': { const T = SH && tourById(SH.id); if (!T) break; T.end = now(); touch('meta'); render(); renderSheet(); break; }
+    case 'tourOpen': openSheet({kind: 'tour', id: b.dataset.id}); break;
+    case 'tick': {
+      const T = SH && tourById(SH.id); if (!T) break; T.chk = T.chk || {};
+      if (T.chk[v]) delete T.chk[v]; else T.chk[v] = 1; touch('meta');
+      b.setAttribute('aria-pressed', String(!!T.chk[v]));
+      const ul = b.closest('ul'), g = ul && ul.dataset.grp, all = ul ? ul.querySelectorAll('.tick-b').length : 0, on = ul ? ul.querySelectorAll('.tick-b[aria-pressed="true"]').length : 0, el = $('#tick-' + g);
+      if (el) el.textContent = on + ' / ' + all + ' vérifiés';
+      break;
+    }
+    case 'tourValid': {
+      const T = SH && tourById(SH.id); if (!T) break;
+      if (!T.end) T.end = now();
+      T.done = true; touch('meta');
+      const o = tourStats(T), d = round2(cntSum(T.count || {}) - o.esp);
+      closeSheet(); render();
+      toast(Math.abs(d) < 0.005 ? `Tournée validée : le compte est bon (${eur(o.esp, true)} en espèces)` : `Tournée validée avec un écart de ${d > 0 ? '+ ' : '− '}${eur(Math.abs(d), true)}`);
+      break;
+    }
+    case 'tourDel': confirmTap(b, () => {
+      const i = tours().findIndex(t => SH && t.id === SH.id); if (i < 0) return;
+      const [T] = tours().splice(i, 1); touch('meta'); closeSheet(); render();
+      toast('Tournée supprimée (les ventes restent)', () => { tours().splice(i, 0, T); touch('meta'); render(); });
+    }); break;
     case 'newCampaign': confirmTap(b, () => {
       const c = S.meta.settings.campaign || 'Campagne précédente';
       for (const s of Object.values(S.streets)) {
@@ -2535,7 +2864,7 @@ document.addEventListener('click', e => {
         touch('s_' + s.id);
       }
       S.meta.settings.campaign = c.replace(/(\d{4})(?!.*\d{4})/, y => String(+y + 1));
-      S.meta.deposits = []; S.meta.extra = []; S.meta.cash = {}; S.meta.passStart = 0; S.meta.settings.souche = 1; touch('meta');
+      S.meta.deposits = []; S.meta.extra = []; S.meta.cash = {}; S.meta.passStart = 0; S.meta.settings.souche = 1; S.meta.tours = []; touch('meta');
       skipped.clear(); UI.pass = 'first'; UI.tab = 'tour'; saveUI(); render(); window.scrollTo(0, 0);
       toast('Nouvelle campagne prête');
     }); break;
@@ -2571,6 +2900,16 @@ document.addEventListener('change', e => {
     if (t.dataset.set === 'soucheSize') { const adv = souAdvance(); if (adv) { toast(adv.txt); const c = $('#setSouCur'); if (c) c.value = adv.n; } }
   }
   if (t.dataset.cash) { S.meta.cash[t.dataset.cash] = Math.max(0, parseInt(t.value, 10) || 0); touch('meta'); updateCash(); }
+  if (t.dataset.small) { const c = cntObj(t.dataset.small); if (c) { const v = parseAmt(t.value); c.small = v > 0 ? round2(v) : 0; touch('meta'); counterUpdate(t.dataset.small, true); } }
+  if (t.dataset.tt) {
+    const T = SH && tourById(SH.id), m = /^(\d{1,2}):(\d{2})/.exec(t.value || '');
+    if (T && m) {
+      const base = new Date(T.start); base.setHours(+m[1], +m[2], 0, 0);
+      if (t.dataset.tt === 'start') { const len = T.end ? T.end - T.start : 0; T.start = base.getTime(); if (T.end && T.end < T.start) T.end = T.start + Math.max(0, len); }
+      else { let e = base.getTime(); if (e < T.start) e += 864e5; T.end = e; }
+      touch('meta'); render(); renderSheet();
+    }
+  }
   if (t.id === 'fileIn' && t.files && t.files[0]) {
     const r = new FileReader();
     r.onload = () => { let obj = null; try { obj = JSON.parse(r.result); } catch (err) { toast('Fichier illisible : choisis un fichier .json exporté depuis cette appli.'); } if (obj) { if (P.importMode === 'replace') importData(obj); else mergeData(obj); } P.importMode = null; t.value = ''; };
