@@ -152,6 +152,10 @@ textarea.inp{min-height:90px;resize:vertical}
 .btn-pris svg.i{width:26px;height:26px;stroke-width:2.6}
 .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .qgrid.q4{grid-template-columns:repeat(2,1fr)}
+.zone-seg{margin-bottom:12px}
+.zone-seg button{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.zone-seg small{font-size:12px;font-weight:600;opacity:.75}
+.zone-sum{margin:0 0 10px}
 .q-rdv{color:var(--rdv)}
 .hp.h-rdv,circle.h-rdv{fill:var(--rdv)}
 .hn-rdv{fill:#FFFFFF}
@@ -650,7 +654,7 @@ let UI = {tab: 'tour', pass: 'first', filter: 'all', fold: {}, det: {}, mode: 'q
 let Q = {num: ''};
 try { Object.assign(UI, JSON.parse(localStorage.getItem(LS_UI) || '{}')); } catch (e) {}
 if (!UI.det) UI.det = {}; if (!UI.fold) UI.fold = {};
-const saveUI = () => { try { localStorage.setItem(LS_UI, JSON.stringify({tab: UI.tab, pass: UI.pass, filter: UI.filter, fold: UI.fold, det: UI.det, mode: UI.mode, qStreet: UI.qStreet, bg: UI.bg, trip: UI.trip, ord: UI.ord})); } catch (e) {} };
+const saveUI = () => { try { localStorage.setItem(LS_UI, JSON.stringify({zone: UI.zone, tab: UI.tab, pass: UI.pass, filter: UI.filter, fold: UI.fold, det: UI.det, mode: UI.mode, qStreet: UI.qStreet, bg: UI.bg, trip: UI.trip, ord: UI.ord})); } catch (e) {} };
 const skipped = new Set();
 
 function normMeta(m) {
@@ -736,6 +740,28 @@ function streetSeq(s) {
   }
   return seq.concat(other).map(x => x.a);
 }
+/* ---------- sectors: the streets of Cauville-sur-Mer are a second sector; money, souches and rounds stay shared ---------- */
+const CAUV = 'Cauville-sur-Mer';
+const CAUV_STREETS = [['Rue du Vent d’Ouest', []], ['Rue des Brumes', []], ['Rue de Versailles', []], ['Impasse de Versailles', ['2', '4', '6']], ['Rue du Tronquay', []], ['Rue de la Mer', []], ['Rue du Général de Gaulle', []], ['Rue des Compagnons', []], ['Rue Saint-Nicolas', ['1', '2', '3', '6', '7', '8', '10', '12', '14', '16', '18', '20', '22', '24']], ['Rue des Courlis', []], ['Impasse de la Chesnaie', []], ['Rue des Embruns', []], ['Rue des Alizés', []], ['Rue des Goélands', []]];
+const zoneOf = s => /cauville/i.test(s.commune || '') ? 'cauville' : 'monti';
+const ZONE_NAME = {monti: 'Montivilliers', cauville: 'Cauville'};
+const curZone = () => UI.zone === 'cauville' ? 'cauville' : 'monti';
+const zoneStreets = () => orderedStreets().filter(s => zoneOf(s) === curZone());
+const hasCauville = () => Object.values(S.streets).some(s => zoneOf(s) === 'cauville');
+function ensureCauville() {   // once: create the streets given for Cauville (numbers known from the national address base)
+  if (demo || S.meta.cauv || !Object.keys(S.streets).length) return;
+  for (const [name, nums] of CAUV_STREETS) {
+    if (Object.values(S.streets).some(x => zoneOf(x) === 'cauville' && x.name.toLowerCase() === name.toLowerCase())) continue;
+    const st = createStreet(name, CAUV, nums); st.mode = 'auto';
+  }
+  S.meta.cauv = 1; touch('meta');
+}
+function zoneSeg() {
+  if (!hasCauville()) return '';
+  const c = {monti: [0, 0], cauville: [0, 0]};
+  for (const s of Object.values(S.streets)) for (const a of s.addrs) if (!a.bldg) { const z = c[zoneOf(s)]; z[1]++; if (a.st !== 'todo') z[0]++; }
+  return `<div class="seg zone-seg" role="group" aria-label="Secteur">${['monti', 'cauville'].map(z => `<button data-act="zone" data-v="${z}" aria-pressed="${curZone() === z}">${ZONE_NAME[z]}<small class="num">${c[z][0]}/${c[z][1]}</small></button>`).join('')}</div>`;
+}
 function orderedStreets() {
   const ids = S.meta.order.filter(id => S.streets[id]);
   for (const id in S.streets) if (!ids.includes(id)) ids.push(id);
@@ -752,7 +778,7 @@ function tripSeq() {   // doors in the order of the loops, houses outside the lo
     const g = groupOf(key); if (!g) continue;
     seen.add(key); for (const a of g.addrs) out.push({s: g.s, a});
   }
-  for (const s of orderedStreets()) for (const a of streetSeq(s)) if (!seen.has(tripKey(s.id, a.n))) out.push({s, a});
+  for (const s of zoneStreets()) for (const a of streetSeq(s)) if (!seen.has(tripKey(s.id, a.n))) out.push({s, a});
   return out;
 }
 function loopSeq(li) {   // doors of one loop, in the walking order
@@ -774,7 +800,7 @@ function nextDoors(count) {
     for (const x of (tl ? loopSeq(tl - 1) : tripSeq())) if (eligible(x.a)) { res.push(x); if (res.length >= count) break; }
     return res;
   }
-  for (const s of orderedStreets()) for (const a of streetSeq(s)) {
+  for (const s of zoneStreets()) for (const a of streetSeq(s)) {
     if (eligible(a)) { res.push({s, a}); if (res.length >= count) return res; }
   }
   return res;
@@ -1244,6 +1270,7 @@ async function boot() {
   } else if (OFFLINE) { S = {meta: defaultMeta(), streets: {}}; demo = false; P.mode = 'local'; }
   else { S = makeDemo(); demo = true; P.mode = 'local'; }
   const adv0 = demo ? null : souAdvance();
+  ensureCauville();
   render();
   if (adv0) toast(adv0.txt);
   if (!window.claude || typeof window.claude.use !== 'function') { setSync(); return; }
@@ -1368,7 +1395,7 @@ function renderView() {
 const demoBanner = () => `<div class="demo"><p><b>Tournée d’exemple.</b> Essaie les boutons : rien n’est enregistré. Quand tu es prêt, crée ta tournée avec les rues de ton secteur.</p><button class="btn btn-red" data-act="startReal">${icon('plus')} Créer ma tournée</button></div>`;
 
 function viewTour(T) {
-  let h = (demo ? demoBanner() : '') + rdvCard();
+  let h = (demo ? demoBanner() : '') + zoneSeg() + rdvCard();
   if (!Object.keys(S.streets).length && OFFLINE) {
     return h + `<div class="empty"><h2>Version hors réseau</h2><p>Cette version s’ouvre même sans réseau et garde tout sur ce téléphone. Pour commencer, récupère ta tournée :</p>
       <ol class="steps"><li>Dans la version Claude, onglet <b>Secteur</b> : touche <b>« Envoyer mes données »</b> et enregistre le fichier.</li><li>Ici, touche <b>« Récupérer des données »</b> et choisis ce fichier.</li></ol>
@@ -1411,8 +1438,8 @@ function viewTour(T) {
 }
 /* ---------- quick entry: sticky street + number keypad ---------- */
 function qStreetId() {
-  if (UI.qStreet && S.streets[UI.qStreet]) return UI.qStreet;
-  const list = orderedStreets();
+  if (UI.qStreet && S.streets[UI.qStreet] && zoneOf(S.streets[UI.qStreet]) === curZone()) return UI.qStreet;
+  const list = zoneStreets();
   return list[0] ? list[0].id : '';
 }
 function qFind() {
@@ -1473,7 +1500,7 @@ function sheetAddr() {
 }
 const qLabel = (ctx, aid) => ctx.quick ? 'N° ' + numLabel(findAddr(ctx.sid, aid).a) + ' · ' : '';
 function quickCard() {
-  const list = orderedStreets(), sid = qStreetId(), s = S.streets[sid];
+  const list = zoneStreets(), sid = qStreetId(), s = S.streets[sid];
   const done = s ? s.addrs.filter(a => !a.bldg && a.st !== 'todo').length : 0;
   const sum = s ? s.addrs.reduce((t, a) => t + (a.st === 'pris' ? +a.a || 0 : 0), 0) : 0;
   const recent = [];
@@ -1721,7 +1748,7 @@ function orderTap(sx, sy, q) {
 function mapData() {
   const houses = [], roads = [], missing = [], cur = qStreetId();
   let approx = 0;
-  for (const s of orderedStreets()) {
+  for (const s of zoneStreets()) {
     const key = streetKey(s.name), geo = (GEO[key] || HPOS[key]) ? Object.assign({}, GEO[key] || {}, HPOS[key] || {}) : null;
     const groups = {};
     let miss = 0;
@@ -2005,8 +2032,9 @@ function moveHouse(q) {
   placeHouse(m.sid, m.n, q);
 }
 function viewPlan(T) {
+  if (curZone() === 'cauville') return zoneSeg() + `<div class="empty"><h2>Pas encore de plan pour Cauville</h2><p>Note tes portes dans l’onglet <b>Tournée</b>, en Saisie rapide ou en Porte par porte : les numéros que tu tapes s’ajoutent tout seuls à la rue.</p><p class="hint">Pour avoir le plan comme à Montivilliers, envoie à Claude des captures Google Maps zoomées au maximum, où l’on voit les numéros des maisons.</p><button class="btn" data-act="tab" data-v="tour">Aller à la Tournée</button></div>`;
   MAPD = mapData();
-  let h = demo ? demoBanner() : '';
+  let h = (demo ? demoBanner() : '') + zoneSeg();
   const cnt = {todo: 0, absent: 0, pris: 0, refus: 0};
   for (const s of Object.values(S.streets)) for (const a of s.addrs) cnt[a.st === 'skip' ? 'refus' : a.st]++;
   h += `<div class="legend" aria-label="Légende">
@@ -2058,7 +2086,7 @@ const NEARBY = ['Rue Eugène Boudin', 'Rue Raymond Queneau', 'Rue André Breton'
 
 function nextCard(cur, rest) {
   const {s, a} = cur;
-  const list = orderedStreets(), idx = list.indexOf(s) + 1;
+  const list = zoneStreets(), idx = list.indexOf(s) + 1;
   const left = s.addrs.filter(eligible).length;
   const tp = LOOPS && UI.ord !== 'streets' ? tripPos(tripKey(s.id, a.n)) : null;
   const side = sideOf(a);
@@ -2110,7 +2138,7 @@ function rowWhat(a) {
   return a.note ? '· ' + a.note : '';
 }
 function streetList(nextId) {
-  return orderedStreets().map((s, i) => {
+  return zoneStreets().map((s, i) => {
     const seq = streetSeq(s);
     const rows = UI.filter === 'all' ? seq : seq.filter(a => a.st === UI.filter);
     if (!rows.length && UI.filter !== 'all') return '';
@@ -2142,6 +2170,11 @@ function viewCaisse(T) {
   const handLbl = T.hand >= 0 ? 'Reste à remettre au trésorier' : 'Le trésorier te doit';
   h += `<section class="due" aria-label="${handLbl}"><span class="eyebrow">${handLbl}</span><span class="due-amt">${eur(Math.abs(T.hand), true)}</span>
     <p>À reverser : ${eur(T.due, true)} (${esc(ruleText())})${T.cb ? ' · déjà reçu par l’amicale en CB : ' + eur(T.cb, true) : ''}${T.paid ? ' · déjà remis : ' + eur(T.paid, true) : ''}</p></section>`;
+  if (hasCauville()) {
+    const z = {monti: [0, 0], cauville: [0, 0]};
+    for (const s of Object.values(S.streets)) for (const a of s.addrs) if (a.st === 'pris') { const v = z[zoneOf(s)]; v[0] += +a.k || 1; v[1] += +a.a || 0; }
+    h += `<p class="hint zone-sum num">Par secteur : Montivilliers ${z.monti[0]} cal. · ${eur(z.monti[1], true)} · Cauville ${z.cauville[0]} cal. · ${eur(z.cauville[1], true)}${S.meta.extra.length ? ' · hors tournée ' + T.extraCal + ' cal. · ' + eur(T.extraSum, true) : ''}</p>`;
+  }
   h += toursPanel();
   h += `<details class="panel" id="cashBox" data-keep="cash" ${UI.det.cash === false ? '' : 'open'}><summary><h2>Compter ma caisse</h2>${icon('chev')}</summary>
     <p class="hint">Toutes tes espèces : fond de caisse ${eur(+st.float || 0, true)} + espèces encaissées${T.paidEsp ? ' − espèces déjà remises' : ''}. ${T.chqHand ? 'Tu dois aussi avoir <b class="num">' + eur(T.chqHand, true) + '</b> en chèques.' : ''}</p>
@@ -2762,7 +2795,7 @@ document.addEventListener('click', e => {
       if (!name) { toast('Indique le nom de la rue.'); $('#qnName').focus(); break; }
       if (demo) { toast('C’est la tournée d’exemple : crée d’abord ta tournée.'); break; }
       const ex = Object.values(S.streets).find(x => x.name.toLowerCase() === name.toLowerCase());
-      const st = ex || createStreet(name, '', []);
+      const st = ex || createStreet(name, curZone() === 'cauville' ? CAUV : '', []);
       UI.qStreet = st.id; saveUI(); Q.num = ''; closeSheet(); render();
       toast(ex ? `${st.name} sélectionnée` : `${st.name} ajoutée`);
       break;
@@ -2903,6 +2936,7 @@ document.addEventListener('click', e => {
     case 'clearCash': confirmTap(b, () => { S.meta.cash = {}; touch('meta'); renderView(); }); break;
     case 'cnt': { const c = cntObj(b.dataset.c); if (!c) break; const d = +v; c[d] = Math.max(0, (+c[d] || 0) + (+b.dataset.d)); touch('meta'); counterUpdate(b.dataset.c, true); if (+b.dataset.d > 0) { const t = b.closest('.cnt-t'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); } break; }
     case 'souLines': openSheet({kind: 'souLines', n: +v}); break;
+    case 'zone': UI.zone = v === 'cauville' ? 'cauville' : 'monti'; saveUI(); Q.num = ''; MV = null; render(); window.scrollTo(0, 0); break;
     case 'kRdv': { const ctx = qCtx(); if (!ctx) break; if (SH && SH.kind === 'mapHouse') closeSheet(); const aid = ensureAddr(ctx); if (!aid) break; Q.num = ''; openSheet({kind: 'rdv', sid: ctx.sid, aid, created: ctx.created}); break; }
     case 'qRdv': openSheet({kind: 'rdv', sid, aid}); break;
     case 'rdvSave': {
