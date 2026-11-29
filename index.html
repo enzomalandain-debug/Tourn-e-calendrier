@@ -29,7 +29,7 @@
   --focus:#2A62D8;
   --map-bg:#F4F6F9; --map-road:#D3D9E2; --map-ctx:#E3E7ED; --map-cur:#F2C3BD; --map-done:#AEB6C3;
   --map-bldg:#E9E7E3; --map-bldg-l:#DCD9D3; --map-q:#1C3C8E;
-  --map-todo:#1446C8; --map-num:#14327F; --pill-todo-t:#FFFFFF; --pill-absent-t:#FFFFFF; --pill-done-t:#28303D; --map-halo:#FFFFFF; --g-road:#D71E14; --g-ctx:rgba(80,80,80,.6); --g-path:#008C3C; --g-q:#C80078; --g-bg:#F7F6F6;
+  --map-todo:#1446C8; --map-num:#14327F; --rdv:#7A2BD1; --pill-todo-t:#FFFFFF; --pill-absent-t:#FFFFFF; --pill-done-t:#28303D; --map-halo:#FFFFFF; --g-road:#D71E14; --g-ctx:rgba(80,80,80,.6); --g-path:#008C3C; --g-q:#C80078; --g-bg:#F7F6F6;
   --f-display:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --f-body:"Barlow","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -41,7 +41,7 @@
     --plate:#2A50B0; --plate-rim:#DCE3F2; --on-plate:#FFFFFF;
     --band:#C5DB2C; --band-2:#5F687B;
     --ok:#46BF7C; --on-ok:#06130B; --ok-bg:#132C1E; --warn:#E8A23C; --warn-bg:#33250E; --no:#A3AAB9; --no-bg:#222A3A; --skip:#7B8394;
-    --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
+    --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --rdv:#B68CFF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
@@ -51,7 +51,7 @@
   --plate:#2A50B0; --plate-rim:#DCE3F2; --on-plate:#FFFFFF;
   --band:#C5DB2C; --band-2:#5F687B;
   --ok:#46BF7C; --on-ok:#06130B; --ok-bg:#132C1E; --warn:#E8A23C; --warn-bg:#33250E; --no:#A3AAB9; --no-bg:#222A3A; --skip:#7B8394;
-  --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
+  --focus:#7FA5FF; --map-bg:#101724; --map-road:#2B3549; --map-ctx:#1B2333; --map-cur:#5E2B2A; --map-done:#4A5468; --map-bldg:#161D2A; --map-bldg-l:#252E40; --map-q:#9DB8FF; --map-todo:#5B8CFF; --map-num:#BFD0FF; --rdv:#B68CFF; --pill-todo-t:#07112B; --pill-absent-t:#1F1300; --pill-done-t:#E3E8F0; --map-halo:#111317; --g-road:#FF4A3D; --g-ctx:rgba(200,200,200,.45); --g-path:#3DDC84; --g-q:#FF5CC8; --g-bg:#191A1B; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -151,6 +151,27 @@ textarea.inp{min-height:90px;resize:vertical}
 .btn-pris{min-height:60px;border-radius:12px;border:0;background:var(--ok);color:var(--on-ok);font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}
 .btn-pris svg.i{width:26px;height:26px;stroke-width:2.6}
 .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qgrid.q4{grid-template-columns:repeat(2,1fr)}
+.q-rdv{color:var(--rdv)}
+.hp.h-rdv,circle.h-rdv{fill:var(--rdv)}
+.hn-rdv{fill:#FFFFFF}
+.rdv-card h2{display:flex;align-items:center;gap:6px}
+.rdv-card h2 svg.i{width:20px;height:20px;color:var(--rdv)}
+.rdv-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rdv-row{width:100%;display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--rdv);background:var(--surface);color:var(--ink);font:inherit}
+.rdv-row span{color:var(--muted);font-size:14px}
+.rdv-row.today b{color:var(--rdv)}
+.rdv-row.past{opacity:.7}
+.rdv-row.past b{color:var(--warn)}
+.tb-rdv{color:var(--band)!important;font-weight:700}
+.apt-h{margin:18px 0 8px;font-size:16px}
+.apt-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.apt-row{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left}
+.apt-row span{color:var(--muted);font-size:14px;text-align:right}
+.apt-row.st-pris span{color:var(--ok)}
+.apt-row.st-absent span{color:var(--warn)}
+.apt-row.is-rdv span{color:var(--rdv)}
+.apt-row.st-refus span{color:var(--no)}
 .q{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-weight:600;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;line-height:1.15;text-align:center}
 .q-refus{color:var(--no)}.q-absent{color:var(--warn)}.q-skip{color:var(--muted)}
 .next-foot{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
@@ -597,6 +618,7 @@ const DEF_SETTINGS = {campaign: 'Calendrier 2027', seller: '', commune: 'Montivi
 const ICONS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   back: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>',
@@ -645,6 +667,7 @@ function normMeta(m) {
 function normStreet(s) {
   const out = Object.assign({mode: 'auto', dir: 1, side: 'odd', commune: '', addrs: [], u: 0}, s);
   out.addrs = (out.addrs || []).map(a => Object.assign(newAddr(a.n), a));
+  if (/^rue paul val[ée]ry$/i.test(out.name || '')) for (const a of out.addrs) if (!a.apt && a.bldg == null) a.bldg = true;   // the four blocks of flats: doors are noted inside each one
   return out;
 }
 
@@ -679,7 +702,7 @@ function parseNums(txt) {
   }
   return [...new Set(out)];
 }
-const numLabel = a => String(a.n).replace(/^(\d+)(bis|ter|quater)$/i, '$1 $2') + (a.door ? ' · porte ' + (a.door + 1) : '');
+const numLabel = a => String(a.n).replace(/^(\d+)(bis|ter|quater)$/i, '$1 $2') + (a.apt ? ' · porte ' + a.apt + (a.fl ? ' · ét. ' + a.fl : '') : a.door ? ' · porte ' + (a.door + 1) : '');
 const sideOf = a => { const p = parseNum(a.n); return p.base == null ? '' : (p.base % 2 ? 'impair' : 'pair'); };
 
 const RX_COTES = /^\s*(impasse|imp\b|cour\b|clos\b|square|cit[ée]\b|sente|avenue|av\b|boulevard|bd\b|route|rte\b|chauss[ée]e|d[ée]partementale|nationale|rd\s?\d|rn\s?\d|quai)/i;
@@ -719,7 +742,7 @@ function orderedStreets() {
   return ids.map(id => S.streets[id]);
 }
 function eligible(a) {
-  if (skipped.has(a.id)) return false;
+  if (a.bldg || skipped.has(a.id)) return false;
   return UI.pass === 'first' ? a.st === 'todo' : (a.st === 'absent' && (a.t || 0) < (S.meta.passStart || 0));
 }
 function tripSeq() {   // doors in the order of the loops, houses outside the loops at the end
@@ -763,8 +786,10 @@ const mapsUrl = (s, a) => 'https://www.google.com/maps/search/?api=1&query=' + e
 function totals() {
   const T = {addr: 0, todo: 0, pris: 0, refus: 0, absent: 0, skip: 0, total: 0, esp: 0, chq: 0, chqN: 0, cb: 0, cal: 0, repass: 0};
   const ps = S.meta.passStart || 0;
+  T.nr = 0;
   for (const s of Object.values(S.streets)) for (const a of s.addrs) {
-    T.addr++; T[a.st] = (T[a.st] || 0) + 1;
+    if (a.bldg) continue;   // a block of flats is not a door: its flats are
+    T.addr++; T[a.st] = (T[a.st] || 0) + 1; if (a.st === 'refus' && a.nr) T.nr++;
     if (a.st === 'pris') {
       const v = +a.a || 0; T.total += v; T.cal += (+a.k || 1);
       if (a.pay === 'chq') { T.chq += v; T.chqN++; } else if (a.pay === 'cb') T.cb += v; else T.esp += v;
@@ -995,7 +1020,7 @@ function tourStrip() {
   const T = tourOpen();
   if (T) {
     const o = tourStats(T), old = now() - T.start > 12 * 3600e3;
-    return `<div class="tour-bar${old ? ' old' : ''}"><span class="tb-dot" aria-hidden="true"></span><div class="tb-t"><b>${old ? 'Tournée ouverte depuis ' + dayShort(T.start) : 'En tournée depuis ' + hm(T.start)}</b><small class="num">${o.cal} cal. · ${eur(o.esp)} en poche · talon ${nextTalon()}</small></div><button class="tb-end" data-act="tourEnd">${icon('stop')} Terminer</button></div>`;
+    return `<div class="tour-bar${old ? ' old' : ''}"><span class="tb-dot" aria-hidden="true"></span><div class="tb-t"><b>${old ? 'Tournée ouverte depuis ' + dayShort(T.start) : 'En tournée depuis ' + hm(T.start)}</b><small class="num">${o.cal} cal. · ${eur(o.esp)} en poche · talon ${nextTalon()}</small>${(() => { const e = new Date(); e.setHours(23, 59, 59, 999); const r = rdvList().find(x => x.a.rdv >= now() - 3600e3 && x.a.rdv <= +e); return r ? `<small class="tb-rdv">RDV ${hm(r.a.rdv)} · ${esc(numLabel(r.a))} ${esc(r.s.name)}</small>` : ''; })()}</div><button class="tb-end" data-act="tourEnd">${icon('stop')} Terminer</button></div>`;
   }
   if (UI.tab !== 'tour' && UI.tab !== 'plan') return '';
   return `<button class="tour-go" data-act="tourStart">${icon('play')}<span><b>Commencer une tournée</b><small class="num">Prochain talon ${nextTalon()}</small></span></button>`;
@@ -1034,6 +1059,52 @@ function toursPanel() {
   }
   return h + '</section>';
 }
+/* ---------- appointments ("repasser le…") ---------- */
+function rdvLabel(t) {
+  const d = new Date(t), d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const days = Math.round((new Date(d).setHours(0, 0, 0, 0) - d0) / 864e5);
+  return (days === 0 ? 'aujourd’hui' : days === 1 ? 'demain' : days === -1 ? 'hier' : dayShort(t)) + ' à ' + hm(t);
+}
+function rdvList() {
+  const L = [];
+  for (const s of Object.values(S.streets)) for (const a of s.addrs) if (a.st === 'absent' && a.rdv) L.push({s, a});
+  return L.sort((x, y) => x.a.rdv - y.a.rdv);
+}
+function rdvCard() {
+  const L = rdvList(); if (!L.length) return '';
+  const t = now(), end = new Date(); end.setHours(23, 59, 59, 999);
+  return `<section class="panel rdv-card"><div class="panel-head"><h2>${icon('clock')} Rendez-vous</h2><span class="hint">${L.length}</span></div><ul class="rdv-list">${L.map(({s, a}) => {
+    const cls = a.rdv < t - 3600e3 ? 'past' : a.rdv <= +end ? 'today' : '';
+    return `<li><button class="rdv-row ${cls}" data-act="editAddr" data-sid="${s.id}" data-aid="${a.id}"><b>${esc(rdvLabel(a.rdv).replace(/^./, c => c.toUpperCase()))}${cls === 'past' ? ' · passé' : ''}</b><span>${esc(numLabel(a))} · ${esc(s.name)}</span></button></li>`;
+  }).join('')}</ul></section>`;
+}
+function rdvSheet() {
+  const {s, a} = findAddr(SH.sid, SH.aid); if (!a) { closeSheet(); return ''; }
+  const d = new Date(a.rdv || now() + 864e5); if (!a.rdv) d.setHours(18, 0, 0, 0);
+  const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return sheetTitle('Repasser le…', 'N° ' + esc(numLabel(a)) + ' · ' + esc(s.name)) +
+    `<div class="row2"><div class="field"><label for="rdvD">Date</label><input class="inp" type="date" id="rdvD" value="${ymd}"></div><div class="field"><label for="rdvH">Heure</label><input class="inp" type="time" id="rdvH" value="${hm(d)}"></div></div>
+    <p class="hint">La porte reste « à repasser », sans compter comme un passage sans réponse. Le rendez-vous s’affiche en haut de l’onglet Tournée et en violet sur le plan.</p>
+    <button class="btn btn-red btn-wide" data-act="rdvSave">${icon('clock')} Noter le rendez-vous</button>`;
+}
+
+/* ---------- blocks of flats: each door is noted by hand inside its building ---------- */
+const flatsOf = (s, b) => s.addrs.filter(x => !x.bldg && String(x.n).toLowerCase() === String(b.n).toLowerCase());
+function bldgSheet() {
+  const {s, a} = findAddr(SH.sid, SH.aid); if (!a) { closeSheet(); return ''; }
+  const nat = v => String(v || '').toUpperCase() === 'RDC' ? -1 : parseFloat(v) || 0;
+  const ap = flatsOf(s, a).sort((x, y) => nat(x.fl) - nat(y.fl) || String(x.apt).localeCompare(String(y.apt), 'fr', {numeric: true}));
+  const c = st => ap.filter(x => x.st === st).length;
+  const stTxt = x => x.st === 'pris' ? 'Pris ' + eur(x.a) + ' ' + PAY_SHORT[x.pay] : x.st === 'absent' ? (x.rdv ? 'RDV ' + rdvLabel(x.rdv) : 'À repasser' + (x.tries > 1 ? ' (' + x.tries + ' passages)' : '')) : x.st === 'refus' ? (x.nr ? 'Refus · sans réponse' : 'Refus') : ST[x.st];
+  let h = sheetTitle(`Immeuble ${esc(numLabel({n: a.n}))} · ${esc(s.name)}`, `${plural(ap.length, 'porte notée', 'portes notées')} · ${c('pris')} pris · ${c('absent')} à repasser · ${c('refus')} refus${a.bdone ? ' · terminé' : ''}`);
+  h += `<div class="row2"><div class="field"><label for="bApt">Porte</label><input class="inp" id="bApt" value="${esc(SH.apt || '')}" autocomplete="off" autocapitalize="characters" placeholder="ex : 12"></div><div class="field"><label for="bFl">Étage</label><input class="inp" id="bFl" value="${esc(SH.fl || '')}" autocomplete="off" autocapitalize="characters" placeholder="ex : 2 ou RDC"></div></div>
+    <button class="btn-pris" data-act="bAns" data-v="pris">${icon('check')} Pris</button>
+    <div class="qgrid q4"><button class="q q-refus" data-act="bAns" data-v="refus">${icon('x')}Refus</button><button class="q q-absent" data-act="bAns" data-v="absent">${icon('back')}Absent</button><button class="q q-rdv" data-act="bAns" data-v="rdv">${icon('clock')}Repasser le…</button><button class="q q-skip" data-act="bAns" data-v="skip">${icon('nope')}Ne pas sonner</button></div>`;
+  h += ap.length ? `<h3 class="apt-h">Portes notées dans cet immeuble</h3><ul class="apt-list">${ap.map(x => `<li><button class="apt-row st-${x.st}${x.rdv ? ' is-rdv' : ''}" data-act="editAddr" data-sid="${s.id}" data-aid="${x.id}"><b>${x.fl ? 'Ét. ' + esc(x.fl) + ' · ' : ''}porte ${esc(x.apt)}</b><span>${esc(stTxt(x))}</span></button></li>`).join('')}</ul>` : '<p class="hint">Tape le numéro de porte (et l’étage), puis la réponse. Chaque porte s’ajoute à la liste de l’immeuble.</p>';
+  h += `<div class="sh-foot"><button class="link" data-act="bDone">${icon('check')} ${a.bdone ? 'Rouvrir l’immeuble' : 'Immeuble terminé'}</button><button class="link" data-act="editAddr" data-sid="${s.id}" data-aid="${a.id}">${icon('note')} Note de l’immeuble</button></div>`;
+  return h;
+}
+
 const PAY_LIST = {esp: 'Espèces', chq: 'Chèques', cb: 'CB'}, PAY_TO = {esp: 'Espèces', chq: 'Chèque', cb: 'CB'};
 function souListSheet() {
   const all = souSales(SH.n, SH.pay), amts = [...new Set(all.map(x => round2(x.a)))].sort((x, y) => x - y);
@@ -1248,6 +1319,12 @@ function setAddr(sid, aid, patch, msg, bumpT, created) {
   }
   Object.assign(a, patch); if (bumpT !== false) a.t = now();
   if (a.st !== 'pris') { delete a.sc; delete a.ts; delete a.ord; } else { a.sc = sc; a.ts = before.st === 'pris' ? (before.ts || before.t || a.t) : a.t; }
+  const newAbs = patch.st === 'absent' && (+patch.tries || 0) > (+before.tries || 0);   // one more visit with nobody
+  if (patch.st && patch.rdv == null && (patch.st !== before.st || newAbs)) delete a.rdv;
+  let auto = false;
+  if (newAbs && patch.rdv == null && (+a.tries || 0) >= 3) { a.st = 'refus'; a.nr = 1; if (!a.why) a.why = 'Sans réponse après 3 passages'; auto = true; }
+  if (a.st !== 'refus') delete a.nr;
+  if (auto) msg = (msg ? msg.replace(/Absent · à repasser$/, '') : numLabel(a) + ' · ') + '3e passage sans réponse : noté en refus';
   const adv = a.st === 'pris' ? souAdvance() : null;
   skipped.delete(aid);
   touch('s_' + sid); render();
@@ -1291,7 +1368,7 @@ function renderView() {
 const demoBanner = () => `<div class="demo"><p><b>Tournée d’exemple.</b> Essaie les boutons : rien n’est enregistré. Quand tu es prêt, crée ta tournée avec les rues de ton secteur.</p><button class="btn btn-red" data-act="startReal">${icon('plus')} Créer ma tournée</button></div>`;
 
 function viewTour(T) {
-  let h = demo ? demoBanner() : '';
+  let h = (demo ? demoBanner() : '') + rdvCard();
   if (!Object.keys(S.streets).length && OFFLINE) {
     return h + `<div class="empty"><h2>Version hors réseau</h2><p>Cette version s’ouvre même sans réseau et garde tout sur ce téléphone. Pour commencer, récupère ta tournée :</p>
       <ol class="steps"><li>Dans la version Claude, onglet <b>Secteur</b> : touche <b>« Envoyer mes données »</b> et enregistre le fichier.</li><li>Ici, touche <b>« Récupérer des données »</b> et choisis ce fichier.</li></ol>
@@ -1343,6 +1420,7 @@ function qFind() {
   if (!s || !Q.num) return {s};
   const key = Q.num.toLowerCase();
   const m = s.addrs.filter(a => String(a.n).toLowerCase() === key).sort((x, y) => (x.door || 0) - (y.door || 0));
+  const bl = m.find(x => x.bldg); if (bl) return {s, a: bl, count: 1};
   return {s, a: m.find(x => x.st === 'todo') || m[0] || null, count: m.length};
 }
 function qInfoHtml() {
@@ -1350,6 +1428,8 @@ function qInfoHtml() {
   if (!Q.num) return 'Tape le numéro de la maison';
   const {a, count} = qFind();
   if (!a) return '<b class="q-new">Nouveau numéro</b> : il sera ajouté à cette rue';
+  if (a.bldg) return '<b>Immeuble</b> : touche une réponse pour ouvrir l’immeuble et noter la porte';
+  if (a.st === 'absent' && a.rdv) return `<b class="q-dup">Rendez-vous ${esc(rdvLabel(a.rdv))}</b> · tu peux noter la réponse`;
   const door = count > 1 ? ` · porte ${(a.door || 0) + 1} sur ${count}` : '';
   if (a.st === 'todo') return `Pas encore noté${sideOf(a) ? ' · côté ' + sideOf(a) : ''}${door}${a.note ? ' · ' + esc(a.note) : ''}`;
   return `<b class="q-dup">Déjà noté : ${esc(a.st === 'pris' ? 'Pris ' + eur(a.a) : ST[a.st])}</b>${door} · tu peux corriger`;
@@ -1376,6 +1456,7 @@ function qKey(k) {
 function qCtx() {
   const sid = qStreetId(); if (!sid || !Q.num) return null;
   const {a} = qFind();
+  if (a && a.bldg) { Q.num = ''; openSheet({kind: 'bldg', sid, aid: a.id}); return null; }
   return {sid, aid: a ? a.id : null, newN: a ? null : Q.num, quick: true, pay: (a && a.pay) || 'esp', k: 1};
 }
 function ensureAddr(ctx) {
@@ -1393,7 +1474,7 @@ function sheetAddr() {
 const qLabel = (ctx, aid) => ctx.quick ? 'N° ' + numLabel(findAddr(ctx.sid, aid).a) + ' · ' : '';
 function quickCard() {
   const list = orderedStreets(), sid = qStreetId(), s = S.streets[sid];
-  const done = s ? s.addrs.filter(a => a.st !== 'todo').length : 0;
+  const done = s ? s.addrs.filter(a => !a.bldg && a.st !== 'todo').length : 0;
   const sum = s ? s.addrs.reduce((t, a) => t + (a.st === 'pris' ? +a.a || 0 : 0), 0) : 0;
   const recent = [];
   for (const x of Object.values(S.streets)) for (const a of x.addrs) if (a.st !== 'todo' && a.t) recent.push({s: x, a});
@@ -1402,7 +1483,7 @@ function quickCard() {
   return `<section class="quick" aria-label="Saisie rapide">
     <div class="field"><label for="qStreet" class="eyebrow q-lbl">Je suis dans la rue</label>
       <div class="q-selw"><select class="inp q-sel" id="qStreet">${list.map(x => `<option value="${x.id}"${x.id === sid ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}<option value="__new">+ Autre rue…</option></select>${icon('chev')}</div>
-      ${s ? `<p class="q-sub num">${done}/${s.addrs.length} portes notées dans cette rue · ${eur(sum)}</p>` : ''}</div>
+      ${s ? `<p class="q-sub num">${done}/${s.addrs.filter(a => !a.bldg).length} portes notées dans cette rue · ${eur(sum)}</p>` : ''}</div>
     <div class="q-show is-empty" id="qShow"><div class="plate n"><span id="qNum">N°</span></div><p class="q-info" id="qInfo" aria-live="polite"></p></div>
     <div class="keypad" role="group" aria-label="Numéro et réponse">
       ${K(1)}${K(2)}${K(3)}<button class="ka ka-pris" data-act="kPris" data-qact="1" disabled>${icon('check')}Pris</button>
@@ -1650,9 +1731,10 @@ function mapData() {
       const pos = fixed ? {p: fixed.xy} : geo ? geoPos(geo, g[0].n) : null;
       if (!pos) { miss += g.length; continue; }
       if (pos.approx) approx++;
-      const has = st => g.some(a => a.st === st);
-      const st = has('todo') ? 'todo' : has('absent') ? 'absent' : has('pris') ? 'pris' : has('refus') ? 'refus' : 'skip';
-      houses.push({sid: s.id, n: g[0].n, key: tripKey(s.id, g[0].n), st, p: rot(pos.p), lbl: numLabel({n: g[0].n, door: 0})});
+      const has = st => g.some(a => a.st === st), bl = g.find(a => a.bldg), fl = g.filter(a => !a.bldg);
+      let st = has('todo') ? 'todo' : has('absent') ? 'absent' : has('pris') ? 'pris' : has('refus') ? 'refus' : 'skip', lbl = numLabel({n: g[0].n, door: 0});
+      if (bl) { st = bl.bdone ? 'pris' : fl.some(a => a.st === 'absent') ? 'absent' : 'todo'; if (fl.length) lbl += ' · ' + fl.length; }
+      houses.push({sid: s.id, n: g[0].n, key: tripKey(s.id, g[0].n), st, p: rot(pos.p), lbl, bldg: !!bl, rdv: (st === 'todo' || st === 'absent') && g.some(a => a.st === 'absent' && a.rdv)});
     }
     if (miss) missing.push({s, miss});
     for (const ln of (ROADS[key] || [])) roads.push({sid: s.id, name: s.name, cur: s.id === cur, pts: ln.map(rot)});
@@ -1781,14 +1863,14 @@ function drawMap() {
     if (PILL) {   // close up: the house number written in its coloured marker
       const w = Math.max(ph, String(o.lbl).length * fs * 0.6 + fs * 0.8), x0 = (+x - w / 2).toFixed(1), y0 = (+y - ph / 2).toFixed(1);
       if (o.st === 'absent') h += `<rect class="h-ring" x="${(+x - w / 2 - 3).toFixed(1)}" y="${(+y - ph / 2 - 3).toFixed(1)}" width="${(w + 6).toFixed(1)}" height="${(ph + 6).toFixed(1)}" rx="${(ph / 2 + 3).toFixed(1)}"/>`;
-      h += `<rect class="hp h-${o.st}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" x="${x0}" y="${y0}" width="${w.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(ph / 2).toFixed(1)}"/>`;
-      h += `<text class="hn hn-${o.st}" x="${x}" y="${(+y + fs * 0.05).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}">${esc(o.lbl)}</text>`;
+      h += `<rect class="hp h-${o.st}${o.rdv ? ' h-rdv' : ''}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" x="${x0}" y="${y0}" width="${w.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(o.bldg ? 4 : ph / 2).toFixed(1)}"/>`;
+      h += `<text class="hn hn-${o.rdv ? 'rdv' : o.st}" x="${x}" y="${(+y + fs * 0.05).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}">${esc(o.lbl)}</text>`;
       if (isSel) h += `<rect class="h-sel" x="${(+x - w / 2 - 5).toFixed(1)}" y="${(+y - ph / 2 - 5).toFixed(1)}" width="${(w + 10).toFixed(1)}" height="${(ph + 10).toFixed(1)}" rx="${(ph / 2 + 5).toFixed(1)}"/>`;
       continue;
     }
     const dim = shown.length && view !== 'all' && T.inLoop.has(o.key), out = shown.length && !T.inLoop.has(o.key);
     if (o.st === 'absent') h += `<circle class="h-ring${dim ? ' dim' : ''}" cx="${x}" cy="${y}" r="${(r + 3).toFixed(1)}"/>`;
-    h += `<circle class="h-${o.st}${dim ? ' dim' : ''}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/>`;
+    h += `<circle class="h-${o.st}${o.rdv ? ' h-rdv' : ''}${dim ? ' dim' : ''}" data-k="${o.sid}|${esc(String(o.n).toLowerCase())}" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/>`;
     if (out) h += `<circle class="h-out" cx="${x}" cy="${y}" r="${(r + 4).toFixed(1)}"/>`;
     if (isSel) h += `<circle class="h-sel" cx="${x}" cy="${y}" r="${(r + 6).toFixed(1)}"/>`;
   }
@@ -1991,9 +2073,10 @@ function nextCard(cur, rest) {
     <p class="next-sub">${esc(communeOf(s))}${side ? ' · côté ' + side : ''} ${tries}${avis}</p>
     ${a.note ? `<p class="note-line">${icon('note')}<span>${esc(a.note)}</span></p>` : ''}${prev}
     <button class="btn-pris" data-act="qPris" ${ds}>${icon('check')} Pris</button>
-    <div class="qgrid">
+    <div class="qgrid q4">
       <button class="q q-refus" data-act="qRefus" ${ds}>${icon('x')}Refus</button>
       <button class="q q-absent" data-act="qAbsent" ${ds}>${icon('back')}Absent</button>
+      <button class="q q-rdv" data-act="qRdv" ${ds}>${icon('clock')}Repasser le…</button>
       <button class="q q-skip" data-act="qSkip" ${ds}>${icon('nope')}Ne pas sonner</button>
     </div>
     <div class="next-foot">
@@ -2287,6 +2370,10 @@ function renderSheet() {
       ${SH.id ? `<div class="sh-foot"><button class="link" data-act="exDel" data-confirm="Confirmer la suppression">${icon('x')} Supprimer cette vente</button></div>` : ''}`;
   } else if (SH.kind === 'souList') {
     h = souListSheet();
+  } else if (SH.kind === 'rdv') {
+    h = rdvSheet(); if (!SH) return;
+  } else if (SH.kind === 'bldg') {
+    h = bldgSheet(); if (!SH) return;
   } else if (SH.kind === 'souLines') {
     h = souLinesSheet();
   } else if (SH.kind === 'tour') {
@@ -2299,9 +2386,10 @@ function renderSheet() {
       <button class="btn btn-red btn-wide" data-act="depSave">Enregistrer la remise</button>`;
   } else if (SH.kind === 'mapHouse') {
     const {s, a} = qFind(); if (!a) return closeSheet();
+    if (a.bldg) { Object.assign(SH, {kind: 'bldg', sid: s.id, aid: a.id}); return renderSheet(); }
     h = sheetTitle('N° ' + esc(numLabel(a)) + ' · ' + esc(s.name), qInfoHtml()) +
       `<button class="btn-pris" data-act="kPris">${icon('check')} Pris</button>
-      <div class="qgrid"><button class="q q-refus" data-act="kRefus">${icon('x')}Refus</button><button class="q q-absent" data-act="kAbsent">${icon('back')}Absent</button><button class="q q-skip" data-act="kSkip">${icon('nope')}Ne pas sonner</button></div>
+      <div class="qgrid q4"><button class="q q-refus" data-act="kRefus">${icon('x')}Refus</button><button class="q q-absent" data-act="kAbsent">${icon('back')}Absent</button><button class="q q-rdv" data-act="kRdv">${icon('clock')}Repasser le…</button><button class="q q-skip" data-act="kSkip">${icon('nope')}Ne pas sonner</button></div>
       <div class="sh-foot"><button class="link" data-act="editAddr" data-sid="${s.id}" data-aid="${a.id}">${icon('note')} Modifier en détail</button><button class="link" data-act="mMove">${icon('pin')} Déplacer sur le plan</button><button class="link" data-act="mFix">${icon('back')} Corriger le numéro</button></div>`;
   } else if (SH.kind === 'fixNum') {
     const s = S.streets[SH.sid]; if (!s) return closeSheet();
@@ -2400,7 +2488,7 @@ function recapText() {
   if (T.cb) L.push(`Déjà reçu par l’amicale (CB) : ${eur(T.cb, true)}`);
   if (T.paid) L.push(`Déjà remis : ${eur(T.paid, true)}`);
   L.push(`${T.hand >= 0 ? 'Reste à remettre' : 'Le trésorier me doit'} : ${eur(Math.abs(T.hand), true)}`, '',
-    `Portes : ${T.pris} pris · ${T.refus} refus · ${T.absent} absents · ${T.skip} non sonnées · ${T.todo} pas encore faites`);
+    `Portes : ${T.pris} pris · ${T.refus} refus${T.nr ? ' (dont ' + T.nr + ' sans réponse)' : ''} · ${T.absent} absents · ${T.skip} non sonnées · ${T.todo} pas encore faites`);
   const SO = soucheStats().filter(o => o.sales);
   if (SO.length > 1 || souCur() > 1) { L.push('', 'Par souche :'); for (const o of SO) L.push(`  Souche ${o.n} : ${o.cal} cal. · ${eur(o.total, true)} (espèces ${eur(o.esp, true)} · ${o.chqN} chèque${o.chqN > 1 ? 's' : ''} ${eur(o.chq, true)} · CB ${eur(o.cb, true)})`); }
   return L.join('\n');
@@ -2536,7 +2624,8 @@ document.addEventListener('click', e => {
       const ctx = SH; closeSheet();
       const aid = ensureAddr(ctx); if (!aid) break;
       if (ctx.quick) Q.num = '';
-      setAddr(ctx.sid, aid, {st: 'pris', a: round2(val), pay: ctx.pay, k: ctx.k, note}, `${qLabel(ctx, aid)}Pris · ${eur(val)} ${PAY_SHORT[ctx.pay]}`, true, ctx.created);
+      setAddr(ctx.sid, aid, {st: 'pris', a: round2(val), pay: ctx.pay, k: ctx.k, note}, `${ctx.back ? numLabel(findAddr(ctx.sid, aid).a) + ' · ' : qLabel(ctx, aid)}Pris · ${eur(val)} ${PAY_SHORT[ctx.pay]}`, true, ctx.created);
+      if (ctx.back) openSheet(ctx.back);
       break;
     }
     case 'skipWhy': {
@@ -2679,8 +2768,9 @@ document.addEventListener('click', e => {
       break;
     }
     case 'editAddr': {
+      { const f = findAddr(b.dataset.sid || sid, b.dataset.aid || aid); if (f.a && f.a.bldg && !(SH && SH.kind === 'bldg')) { openSheet({kind: 'bldg', sid: f.s.id, aid: f.a.id}); break; } }
       const {a} = findAddr(sid, aid); if (!a) break;
-      openSheet({kind: 'addr', sid, aid, d: {st: a.st, a: a.st === 'pris' ? a.a : '', pay: a.pay || 'esp', k: +a.k || 1, sc: a.st === 'pris' ? souOf(a) : souCur(), tries: a.tries || 0, avis: !!a.avis, note: a.note || '', why: a.why || ''}});
+      openSheet({kind: 'addr', sid, aid, back: SH && SH.kind === 'bldg' ? {kind: 'bldg', sid: SH.sid, aid: SH.aid} : null, d: {st: a.st, a: a.st === 'pris' ? a.a : '', pay: a.pay || 'esp', k: +a.k || 1, sc: a.st === 'pris' ? souOf(a) : souCur(), tries: a.tries || 0, avis: !!a.avis, note: a.note || '', why: a.why || ''}});
       break;
     }
     case 'dSt': readDraft(); SH.d.st = v; if (v === 'absent' && !SH.d.tries) SH.d.tries = 1; renderSheet(); break;
@@ -2700,6 +2790,7 @@ document.addEventListener('click', e => {
       const bump = a.st !== d.st || (d.st === 'absent' && a.tries !== d.tries);
       const ctx = SH; closeSheet();
       setAddr(ctx.sid, ctx.aid, patch, 'Enregistré', bump);
+      if (ctx.back) openSheet(ctx.back);
       break;
     }
     case 'dDoor': {
@@ -2812,6 +2903,32 @@ document.addEventListener('click', e => {
     case 'clearCash': confirmTap(b, () => { S.meta.cash = {}; touch('meta'); renderView(); }); break;
     case 'cnt': { const c = cntObj(b.dataset.c); if (!c) break; const d = +v; c[d] = Math.max(0, (+c[d] || 0) + (+b.dataset.d)); touch('meta'); counterUpdate(b.dataset.c, true); if (+b.dataset.d > 0) { const t = b.closest('.cnt-t'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); } break; }
     case 'souLines': openSheet({kind: 'souLines', n: +v}); break;
+    case 'kRdv': { const ctx = qCtx(); if (!ctx) break; if (SH && SH.kind === 'mapHouse') closeSheet(); const aid = ensureAddr(ctx); if (!aid) break; Q.num = ''; openSheet({kind: 'rdv', sid: ctx.sid, aid, created: ctx.created}); break; }
+    case 'qRdv': openSheet({kind: 'rdv', sid, aid}); break;
+    case 'rdvSave': {
+      const m1 = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('#rdvD').value || ''), m2 = /^(\d{1,2}):(\d{2})/.exec($('#rdvH').value || '');
+      if (!m1 || !m2) { toast('Indique la date et l’heure du rendez-vous.'); break; }
+      const ts = new Date(+m1[1], +m1[2] - 1, +m1[3], +m2[1], +m2[2]).getTime(), ctx = SH; closeSheet();
+      setAddr(ctx.sid, ctx.aid, {st: 'absent', rdv: ts}, `${numLabel(findAddr(ctx.sid, ctx.aid).a)} · rendez-vous ${rdvLabel(ts)}`, true, ctx.created);
+      if (ctx.back) openSheet(ctx.back);
+      break;
+    }
+    case 'bAns': {
+      const {s, a: B} = findAddr(SH.sid, SH.aid); if (!B) break;
+      const apt = cleanName($('#bApt').value).toUpperCase(), fl = cleanName($('#bFl').value).toUpperCase();
+      if (!apt) { toast('Indique le numéro de la porte.'); $('#bApt').focus(); break; }
+      let x = flatsOf(s, B).find(f => String(f.apt).toUpperCase() === apt && String(f.fl || '').toUpperCase() === fl), created = false;
+      if (!x) { x = newAddr(B.n, Math.max(0, ...s.addrs.filter(f => String(f.n).toLowerCase() === String(B.n).toLowerCase()).map(f => f.door || 0)) + 1); x.apt = apt; if (fl) x.fl = fl; if (B.xy) x.xy = B.xy; s.addrs.push(x); created = true; }
+      const back = {kind: 'bldg', sid: s.id, aid: B.id, fl};
+      if (v === 'pris') { openSheet({kind: 'sale', sid: s.id, aid: x.id, created, pay: x.pay || 'esp', k: 1, back}); break; }
+      if (v === 'rdv') { openSheet({kind: 'rdv', sid: s.id, aid: x.id, created, back}); break; }
+      SH.apt = ''; SH.fl = fl;
+      if (v === 'absent') setAddr(s.id, x.id, {st: 'absent', tries: (x.tries || 0) + 1}, numLabel(x) + ' · Absent · à repasser', true, created);
+      else setAddr(s.id, x.id, {st: v}, numLabel(x) + ' · ' + (v === 'refus' ? 'Refus noté' : 'Ne pas sonner'), true, created);
+      renderSheet();
+      break;
+    }
+    case 'bDone': { const {s, a: B} = findAddr(SH.sid, SH.aid); if (!B) break; B.bdone = !B.bdone; touch('s_' + s.id); render(); renderSheet(); toast(B.bdone ? 'Immeuble terminé' : 'Immeuble rouvert'); break; }
     case 'talMove': {
       const L = souLines(SH.n), i = L.findIndex(x => x.key === b.dataset.k), j = i + (+v);
       if (i < 0 || j < 0 || j >= L.length) break;
