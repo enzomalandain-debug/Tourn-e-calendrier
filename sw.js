@@ -1,7 +1,7 @@
 // Tournée des calendriers : works without network once opened (cache of the app, the map and the fonts)
-const CACHE = 'tournee-2026-11-22';
+const CACHE = 'tournee-2026-11-29';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-const MAP = ['./plan-fond.webp', './plan-fond-2.webp'];   // map background: optional (the app draws the streets without it)
+const MAP = ['./plan-fond.webp', './plan-fond-2.webp', './plan-t43.webp'];   // map background: optional (the app draws the streets without it)
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => Promise.all(MAP.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
